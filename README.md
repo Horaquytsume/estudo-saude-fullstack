@@ -60,7 +60,7 @@ Aplicação de estudo com frontend estático, API REST em Node.js/Express, MySQL
 3. Abra `http://localhost:3000`.
 4. Para importar o CSV da Anvisa, execute `docker compose --profile import run --rm importer`.
 
-MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicialização cria o schema. Não use `docker compose down -v` se quiser preservar o banco.
+MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicialização cria o schema. Não use `docker compose down -v` se quiser preservar o banco. O serviço `importer` mantém o CSV público baixado em `database/data/` para reutilizá-lo nas execuções; esse arquivo grande é ignorado pelo Git.
 
 ## Catálogo e QR
 
