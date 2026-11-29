@@ -69,6 +69,10 @@ MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicializa�
 - O leitor lê QR, EAN/UPC, Code 128 e Data Matrix, com câmera ou imagem. A decodificação não prova autenticidade nem identifica medicamento automaticamente: uma embalagem só é relacionada ao catálogo quando houver associação validada em `medicine_barcodes`. Nunca use o leitor como confirmação para administrar medicamento.
 - `medications` mantém os resumos educativos manuais existentes; `anvisa_medicines` é o catálogo regulatório importado e separado.
 
+## Atlas anatômicos
+
+`frontend/atlas.html` exibe malhas de referência para alguns órgãos; não representa todas as estruturas ou variações anatômicas. `frontend/atlas-ossos.html` é um esquema 3D feito de formas geométricas aproximadas e organiza informações em 16 grupos. A contagem adulta clássica (206; 80 axiais e 126 apendiculares) é informativa: o visualizador não modela 206 ossos individualmente e o repositório não inclui malhas ósseas verificadas. Nenhum dos atlas é validado para diagnóstico, planejamento ou decisão clínica.
+
 ## Hospedagem
 
 O GitHub pode armazenar o código e publicar o frontend estático via GitHub Pages; ele **não executa** a API Node nem o MySQL. O frontend hospedado deve apontar para uma API Node pública em HTTPS, e `CORS_ORIGIN` deve incluir o domínio exato dessa página. Para que todos os recursos funcionem publicamente, publique API e banco em serviços próprios, configure as variáveis secretas e permita no CORS apenas o domínio do frontend. Nunca envie `.env`, senhas ou dados pessoais para o repositório.
@@ -76,4 +80,4 @@ O GitHub pode armazenar o código e publicar o frontend estático via GitHub Pag
 
 ## Testes automáticos
 
-A CI testa a calculadora didática e verifica a sintaxe da API. Isso não cobre integração com MySQL, execução da interface, validação clínica nem testes de segurança; não use a calculadora para tratamento.
+A CI executa testes unitários da calculadora Python e testes HTTP do backend (com banco mockado em Node), valida a carga do schema em MySQL 8.4, constrói as imagens Docker e faz um smoke test da API contra MySQL. Esses testes não validam o conteúdo clínico, as formas do atlas, todos os navegadores, desempenho sob carga nem a segurança completa; não use o software para tratamento.
