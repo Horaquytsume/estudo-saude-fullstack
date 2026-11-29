@@ -71,7 +71,7 @@ MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicializa�
 
 ## Atlas anatômicos
 
-`frontend/atlas.html` exibe malhas de referência para alguns órgãos; não representa todas as estruturas ou variações anatômicas. `frontend/atlas-ossos.html` é um esquema 3D feito de formas geométricas aproximadas e organiza informações em 16 grupos. A contagem adulta clássica (206; 80 axiais e 126 apendiculares) é informativa: o visualizador não modela 206 ossos individualmente e o repositório não inclui malhas ósseas verificadas. Nenhum dos atlas é validado para diagnóstico, planejamento ou decisão clínica.
+`frontend/atlas.html` usa uma interface imersiva adaptada para celular: cena escura em tela cheia, seleção na lista ou por toque, enquadramento, isolamento, ocultação/restauração e ajuste de transparência. A cena carrega somente as malhas de referência de corpo e órgãos que estão em `frontend/models/`; não inclui, por exemplo, rede vascular completa, baço, nem as estruturas detalhadas vistas em alguns atlas comerciais. Os modelos BodyParts3D são de referência masculina, simplificados, com atribuição/licença CC BY-SA 2.1 Japão descritas em `frontend/models/ATRIBUICAO.md`. `frontend/atlas-ossos.html` continua sendo um esquema 3D feito de formas geométricas aproximadas e organiza informações em 16 grupos. A contagem adulta clássica (206; 80 axiais e 126 apendiculares) é informativa: o visualizador não modela 206 ossos individualmente e o repositório não inclui malhas ósseas verificadas. Nenhum dos atlas é validado para diagnóstico, planejamento ou decisão clínica.
 
 ## Hospedagem
 
