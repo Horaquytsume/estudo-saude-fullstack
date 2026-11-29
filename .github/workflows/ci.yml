@@ -1,23 +1,156 @@
-name: Estudo Saúde CI
+name: CI — Estudo Saúde
+
 on:
   push:
-    branches: [main]
+    branches: ["main", "master"]
   pull_request:
-    branches: [main]
+    branches: ["main", "master"]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  python-tests:
+    name: Testes Python (calculator.py)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
+          python-version: "3.12"
+
+      - name: Executar testes unitários Python
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+  backend-tests:
+    name: Testes Backend Node.js (server.js)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Testar calculadora educacional
-        run: python -m unittest discover -s tests -v
-      - name: Verificar sintaxe da API
-        run: node --check backend/server.js
+          node-version: "22"
+
+      - name: Configurar Python 3.12 (usado por /api/calculate-infusion)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências do backend
+        working-directory: backend
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Executar testes automatizados do backend
+        working-directory: backend
+        env:
+          PYTHON_BIN: python3
+          PYTHONIOENCODING: utf-8
+          CORS_ORIGIN: http://localhost:3000
+        run: npm test
+
+  docker-and-schema:
+    name: Build Docker e Schema MySQL 8.4
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: estudo_saude
+          MYSQL_USER: estudo_saude_app
+          MYSQL_PASSWORD: ci_app_password
+          MYSQL_ROOT_PASSWORD: ci_root_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -pci_root_password --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Carregar database/schema.sql no MySQL 8.4
+        run: |
+          docker run --rm --network host -i \
+            -e MYSQL_PWD="ci_root_password" \
+            mysql:8.4 \
+            mysql -h 127.0.0.1 -P 3306 -u root < database/schema.sql
+
+      - name: Validar tabelas, índice FULLTEXT e permissão do usuário da aplicação
+        run: |
+          EXPECTED_TABLES="anvisa_medicines medications medicine_barcodes simulation_logs users"
+          ACTUAL_TABLES=$(docker run --rm --network host \
+            -e MYSQL_PWD="ci_app_password" \
+            mysql:8.4 \
+            mysql -h 127.0.0.1 -P 3306 -u estudo_saude_app -N -B estudo_saude \
+            -e "SHOW TABLES;" | sort | xargs)
+
+          echo "Tabelas encontradas: $ACTUAL_TABLES"
+          test "$ACTUAL_TABLES" = "$EXPECTED_TABLES"
+
+          FT_INDEX=$(docker run --rm --network host \
+            -e MYSQL_PWD="ci_app_password" \
+            mysql:8.4 \
+            mysql -h 127.0.0.1 -P 3306 -u estudo_saude_app -N -B estudo_saude \
+            -e "SHOW INDEX FROM anvisa_medicines WHERE Key_name = 'ft_anvisa_search';")
+
+          test -n "$FT_INDEX"
+
+      - name: Validar build do Dockerfile principal (API + Frontend + Python)
+        run: docker build -t estudo-saude-app:ci -f Dockerfile .
+
+      - name: Validar build do python-engine/Dockerfile (Importer Anvisa)
+        run: docker build -t estudo-saude-importer:ci -f python-engine/Dockerfile .
+
+      - name: Smoke test do container conectado ao MySQL 8.4
+        run: |
+          docker run -d --name estudo-saude-ci --network host \
+            -e PORT=3000 \
+            -e DB_HOST=127.0.0.1 \
+            -e DB_PORT=3306 \
+            -e DB_USER=estudo_saude_app \
+            -e DB_PASSWORD=ci_app_password \
+            -e DB_NAME=estudo_saude \
+            -e CORS_ORIGIN=http://localhost:3000 \
+            estudo-saude-app:ci
+
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:3000/api/health | grep -q '"database":"connected"'; then
+              echo "API conectada ao MySQL 8.4."
+              break
+            fi
+            if [ "$i" -eq 15 ]; then
+              echo "Falha: /api/health não respondeu com database=connected."
+              exit 1
+            fi
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:3000/api/medicines/stats | grep -q '"active_records":0'
+          curl -fsS "http://127.0.0.1:3000/api/medicines/search?q=dipirona" | grep -q '"results":\[\]'
+
+      - name: Exibir logs do container em caso de falha
+        if: failure()
+        run: docker logs estudo-saude-ci || true
+
+      - name: Encerrar container de teste
+        if: always()
+        run: docker rm -f estudo-saude-ci || true

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estudo Saúde — Atlas Ósseo Esquemático 3D</title>
+<style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c2e;
+      --surface-2: #19263d;
+      --border: #263654;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --warn-text: #fcd34d;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-border: rgba(16, 185, 129, 0.45);
+      --ok-text: #6ee7b7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .back-link:hover { border-color: var(--accent); }
+
+    .mode-badge {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+.disclaimer {
+      background: #111827;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      min-height: calc(100vh - 105px);
+    }
+
+    .viewer-pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      min-height: 520px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .toolbar button:hover { border-color: var(--accent); }
+    .toolbar button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slider-wrap {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    #canvas-host {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 460px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #182742 0%, #090f1c 75%);
+    }
+
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 15, 28, 0.85);
+      font-size: 0.95rem;
+      color: var(--text);
+      z-index: 10;
+    }
+
+    .hud-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(11, 18, 32, 0.78);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    aside {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 105px);
+    }
+
+    .detail-card {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: 46%;
+    }
+
+    .detail-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .latin {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-box strong {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .detail-text {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .detail-text strong { color: var(--accent); }
+
+    .list-controls {
+      padding: 12px 16px 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-controls input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row button {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .filter-row button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bone-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 14px;
+      list-style: none;
+    }
+
+    .bone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .bone-item:hover { background: var(--surface-2); }
+
+    .bone-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .bone-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .count-pill {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+      .viewer-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      aside { max-height: none; }
+      .slider-wrap { margin-left: 0; }
+    }
+</style>
+<script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+</script>
+</head>
+<body>
+<header>
+    <div class="brand">
+      <a class="back-link" href="./index.html">← Voltar ao Estudo Saúde</a>
+      <a class="back-link" href="./atlas.html">Atlas de Órgãos 3D</a>
+      <h1>Atlas Ósseo Esquemático 3D</h1>
+    </div>
+    <span id="mode-badge" class="mode-badge">Modelo esquemático • sem validação clínica</span>
+</header>
+
+<div class="disclaimer">
+    Material educacional. A cena 3D usa formas geométricas simplificadas e não representa uma anatomia individual nem um modelo clínico validado. As contagens são uma referência didática para o esqueleto adulto e podem variar conforme convenção e variações anatômicas.
+</div>
+
+<main>
+    <section class="viewer-pane">
+      <div class="toolbar">
+        <button id="btn-frame" type="button">Enquadrar corpo</button>
+        <button id="btn-front" type="button">Frente</button>
+        <button id="btn-back" type="button">Costas</button>
+        <button id="btn-zoom-in" type="button">＋ Aproximar</button>
+        <button id="btn-zoom-out" type="button">− Afastar</button>
+        <button id="btn-isolate" type="button">Isolar selecionado</button>
+        <label class="slider-wrap">
+          Contorno corporal
+          <input id="body-opacity" type="range" min="0" max="60" value="14" />
+        </label>
+      </div>
+
+      <div id="canvas-host">
+        <div id="loading-overlay">Carregando o atlas ósseo 3D…</div>
+        <div class="hud-hint">Arraste para girar • Roda do mouse para zoom • Clique em um grupo esquemático para ver notas gerais de anatomia</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="detail-card" id="detail-card">
+        <h2>Explore o sistema esquelético</h2>
+        <p class="latin">Esqueleto adulto: contagem didática clássica de 206 ossos</p>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span>Esqueleto Axial</span>
+            <strong>80 ossos</strong>
+          </div>
+          <div class="meta-box">
+            <span>Esqueleto Apendicular</span>
+            <strong>126 ossos</strong>
+          </div>
+        </div>
+        <p class="detail-text">
+          O modelo mostra grupos ósseos esquemáticos, não 206 ossos individualizados. Selecione uma forma aproximada ou um grupo na lista para consultar informações gerais de anatomia.
+        </p>
+        <p class="detail-text" style="color: var(--muted); font-size: 0.8rem;">
+          Limitação do modelo: algumas estruturas menores e os ossículos auditivos não têm geometria individual nesta visualização. A contagem não descreve o número de malhas desenhadas.
+        </p>
+      </div>
+
+      <div class="list-controls">
+        <input id="search-input" type="search" placeholder="Buscar osso, nome em latim ou tipo (ex.: longo, sesamoide)…" />
+        <div class="filter-row">
+          <button type="button" class="active" data-filter="all">Todos (16 grupos)</button>
+          <button type="button" data-filter="axial">Axial (80)</button>
+          <button type="button" data-filter="apendicular">Apendicular (126)</button>
+        </div>
+      </div>
+
+      <ul class="bone-list" id="bone-list"></ul>
+    </aside>
+</main>
+
+<footer>
+    A geometria exibida é esquemática, construída com primitivas 3D e não derivada de malhas ósseas verificadas. Nenhum STL de ossos é incluído neste repositório. Não use para diagnóstico, planejamento ou decisão clínica.
+</footer>
+
+<script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Contagem de referência didática para o esqueleto adulto: 80 axiais + 126 apendiculares = 206.
+    // 16 grupos de referência: a contagem agregada chega à convenção adulta clássica de 206, mas a cena não desenha 206 ossos individuais.
+    const BONES_DATA = [
+      {
+        id: 'cranio',
+        name: 'Crânio, ossículos auditivos e hioide',
+        latin: 'Cranium, ossicula auditus et os hyoideum',
+        division: 'axial',
+        divisionLabel: 'Esqueleto Axial',
+        classification: 'Planos e irregulares',
+        countText: '22 ossos (+ 6 ossículos auditivos e 1 hioide)',
+        joints: 'Suturas fibrosas imóveis; articulação temporomandibular (ATM) e atlanto-occipital.',
+        functionText: 'Protege o encéfalo e os órgãos dos sentidos especiais; fornece suporte estrutural à face e às arcadas dentárias.',
+      },
+      {
+        id: 'coluna',
+        name: 'Coluna Vertebral',
+        latin: 'Columna vertebralis',
+        division: 'axial',
+        divisionLabel: 'Esqueleto Axial',
+        classification: 'Irregulares',
+        countText: '26 ossos no adulto (7C, 12T, 5L, 1 sacro, 1 cóccix)',
+        joints: 'Discos intervertebrais (sínfises), articulações zigapofisárias e sacroilíacas.',
+        functionText: 'Protege a medula espinal, sustenta o peso da cabeça e do tronco, absorve impactos e permite flexão, extensão e rotação.',
+      },
+      {
+        id: 'esterno',
+        name: 'Esterno',
+        latin: 'Sternum',
+        division: 'axial',
+        divisionLabel: 'Esqueleto Axial',
+        classification: 'Plano',
+        countText: '1 osso (manúbrio, corpo e processo xifoide)',
+        joints: 'Esternoclaviculares e esternocostais (1º ao 7º par de costelas via cartilagens costais).',
+        functionText: 'Fecha anteriormente a caixa torácica, protegendo o coração, o timo e os grandes vasos mediastinais.',
+      },
+      {
+        id: 'costelas',
+        name: 'Costelas',
+        latin: 'Costae',
+        division: 'axial',
+        divisionLabel: 'Esqueleto Axial',
+        classification: 'Planos (arqueados)',
+        countText: '24 ossos (12 pares: 7 verdadeiros, 3 falsos, 2 flutuantes)',
+        joints: 'Costovertebrais posteriormente e esternocostais/intercondrais anteriormente.',
+        functionText: 'Formam a caixa torácica, protegem pulmões, coração e parte superior do fígado/baço, e participam da mecânica ventilatória.',
+      },
+      {
+        id: 'clavicula',
+        name: 'Clavícula',
+        latin: 'Clavicula',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Cintura Escapular)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Esternoclavicular (medial) e acromioclavicular (lateral).',
+        functionText: 'Única ligação óssea direta entre o membro superior e o esqueleto axial; mantém o ombro afastado do tórax.',
+      },
+      {
+        id: 'escapula',
+        name: 'Escápula',
+        latin: 'Scapula',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Cintura Escapular)',
+        classification: 'Plano',
+        countText: '2 ossos (1 par)',
+        joints: 'Glenoumeral (cavidade glenoide) e acromioclavicular.',
+        functionText: 'Base móvel para o membro superior e local de inserção dos músculos do manguito rotador e do dorso.',
+      },
+      {
+        id: 'umero',
+        name: 'Úmero',
+        latin: 'Humerus',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Superior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Glenoumeral (ombro) proximalmente; umeroulnar e umerorradial (cotovelo) distalmente.',
+        functionText: 'Único osso do braço; atua como alavanca principal nos movimentos de elevação e flexão do membro superior.',
+      },
+      {
+        id: 'radio',
+        name: 'Rádio',
+        latin: 'Radius',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Superior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Umerorradial, radioulnares proximal e distal, e radiocarpal (punho).',
+        functionText: 'Osso lateral do antebraço (lado do polegar); gira sobre a ulna permitindo pronação e supinação.',
+      },
+      {
+        id: 'ulna',
+        name: 'Ulna',
+        latin: 'Ulna',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Superior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Umeroulnar (olécrano) e radioulnares proximal e distal.',
+        functionText: 'Osso medial do antebraço (lado do dedo mínimo); estabiliza o antebraço e forma a dobradiça principal do cotovelo.',
+      },
+      {
+        id: 'maos',
+        name: 'Ossos da Mão',
+        latin: 'Ossa manus (Carpo, Metacarpo e Falanges)',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Superior)',
+        classification: 'Curtos (carpo) e longos (metacarpo/falanges)',
+        countText: '54 ossos (27 por mão: 8 carpais, 5 metacarpais, 14 falanges)',
+        joints: 'Radiocarpal, intercarpais, carpometacarpais, metacarpofalângicas e interfalângicas.',
+        functionText: 'Permitem preensão de força, pinça de precisão e motricidade fina.',
+      },
+      {
+        id: 'pelve',
+        name: 'Ossos do Quadril (Cintura Pélvica)',
+        latin: 'Os coxae (Ílio, Ísquio e Púbis fundidos)',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Cintura Pélvica)',
+        classification: 'Irregular / Plano',
+        countText: '2 ossos do quadril (articulam-se ao sacro)',
+        joints: 'Sacroilíacas posteriormente, sínfise púbica anteriormente e coxofemoral (acetábulo) lateralmente.',
+        functionText: 'Transfere a carga do tronco aos membros inferiores e protege órgãos pélvicos (bexiga e órgãos reprodutores).',
+      },
+      {
+        id: 'femur',
+        name: 'Fêmur',
+        latin: 'Femur',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Inferior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Coxofemoral (quadril) proximalmente; tibiofemoral e patelofemoral (joelho) distalmente.',
+        functionText: 'Maior, mais longo e mais resistente osso do corpo humano; sustenta o peso corporal na postura ereta e na marcha.',
+      },
+      {
+        id: 'patela',
+        name: 'Patela',
+        latin: 'Patella',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Inferior)',
+        classification: 'Sesamoide',
+        countText: '2 ossos (1 par)',
+        joints: 'Patelofemoral (desliza na tróclea femoral).',
+        functionText: 'Maior osso sesamoide do corpo; protege a face anterior do joelho e aumenta o braço de alavanca do quadríceps femoral.',
+      },
+      {
+        id: 'tibia',
+        name: 'Tíbia',
+        latin: 'Tibia',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Inferior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Tibiofemoral (joelho), tibiofibulares proximal e distal, e talocrural (tornozelo).',
+        functionText: 'Osso medial e principal sustentador de peso da perna; forma o maléolo medial no tornozelo.',
+      },
+      {
+        id: 'fibula',
+        name: 'Fíbula',
+        latin: 'Fibula',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Inferior)',
+        classification: 'Longo',
+        countText: '2 ossos (1 par)',
+        joints: 'Tibiofibulares proximal e distal, e face lateral do tálus (tornozelo).',
+        functionText: 'Osso lateral e delgado da perna; não participa da articulação do joelho, mas estabiliza o tornozelo (maléolo lateral) e dá inserção muscular.',
+      },
+      {
+        id: 'pes',
+        name: 'Ossos do Pé',
+        latin: 'Ossa pedis (Tarso, Metatarso e Falanges)',
+        division: 'apendicular',
+        divisionLabel: 'Apendicular (Membro Inferior)',
+        classification: 'Curtos (tarso) e longos (metatarso/falanges)',
+        countText: '52 ossos (26 por pé: 7 tarsais, 5 metatarsais, 14 falanges)',
+        joints: 'Talocrural, subtalar, transversa do tarso, tarsometatarsais, metatarsofalângicas e interfalângicas.',
+        functionText: 'Sustentam o peso corporal através dos arcos plantares, absorvem impacto e impulsionam o corpo na marcha.',
+      },
+    ];
+
+    const boneMap = new Map(BONES_DATA.map((b) => [b.id, b]));
+    const host = document.getElementById('canvas-host');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const modeBadge = document.getElementById('mode-badge');
+    const detailCard = document.getElementById('detail-card');
+    const boneListEl = document.getElementById('bone-list');
+    const searchInput = document.getElementById('search-input');
+    const isolateBtn = document.getElementById('btn-isolate');
+    const bodyOpacityInput = document.getElementById('body-opacity');
+
+    // Cena Three.js
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, host.clientWidth / host.clientHeight, 0.05, 50);
+    camera.position.set(0, 1.0, 2.75);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    host.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.target.set(0, 0.92, 0);
+    controls.minDistance = 0.65;
+    controls.maxDistance = 5.2;
+    controls.update();
+
+    // Iluminação anatômica de estúdio
+    scene.add(new THREE.HemisphereLight(0xf0f6ff, 0x1b263b, 0.95));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    keyLight.position.set(2.2, 3.2, 2.8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.65);
+    rimLight.position.set(-2.5, 2.0, -2.5);
+    scene.add(rimLight);
+
+    // Base de referência discreta
+    const floorRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.42, 0.44, 64),
+      new THREE.MeshBasicMaterial({ color: 0x334155, side: THREE.DoubleSide })
+    );
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = 0.002;
+    scene.add(floorRing);
+
+    const skeletonRoot = new THREE.Group();
+    scene.add(skeletonRoot);
+
+    const bodyOutlineGroup = new THREE.Group();
+    scene.add(bodyOutlineGroup);
+
+    const boneGroups = new Map(); // boneId -> THREE.Group
+    const pickableMeshes = [];
+
+    let selectedBoneId = null;
+    let isolateMode = false;
+    let activeFilter = 'all';
+
+    function createBoneMaterial() {
+      return new THREE.MeshStandardMaterial({
+        color: 0xe9e2d0,
+        roughness: 0.48,
+        metalness: 0.04,
+      });
+    }
+
+    function registerBoneGroup(boneId, group) {
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.userData.boneId = boneId;
+          pickableMeshes.push(child);
+        }
+      });
+      boneGroups.set(boneId, group);
+      skeletonRoot.add(group);
+    }
+
+    // Constrói segmento ósseo tubular entre dois pontos 3D com epífises
+    function makeLongBone(p1, p2, rTop, rBot, mat) {
+      const g = new THREE.Group();
+      const start = new THREE.Vector3(...p1);
+      const end = new THREE.Vector3(...p2);
+      const dir = new THREE.Vector3().subVectors(end, start);
+      const len = dir.length();
+
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(rTop * 0.72, rBot * 0.72, len, 14),
+        mat
+      );
+      shaft.position.copy(start).add(end).multiplyScalar(0.5);
+      shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      g.add(shaft);
+
+      const head1 = new THREE.Mesh(new THREE.SphereGeometry(rTop, 14, 12), mat);
+      head1.position.copy(start);
+      g.add(head1);
+
+      const head2 = new THREE.Mesh(new THREE.SphereGeometry(rBot, 14, 12), mat);
+      head2.position.copy(end);
+      g.add(head2);
+      return g;
+    }
+
+    function buildBodyOutline() {
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: Number(bodyOpacityInput.value) / 100,
+        roughness: 0.35,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+
+      const addCapsule = (pos, r, len, rotZ = 0) => {
+        const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 8, 18), mat);
+        m.position.set(...pos);
+        m.rotation.z = rotZ;
+        bodyOutlineGroup.add(m);
+      };
+
+      addCapsule([0, 1.66, 0], 0.105, 0.05);          // Cabeça
+      addCapsule([0, 1.24, 0], 0.165, 0.36);          // Tronco
+      addCapsule([-0.23, 1.13, 0], 0.052, 0.50, 0.06); // Braço E
+      addCapsule([0.23, 1.13, 0], 0.052, 0.50, -0.06); // Braço D
+      addCapsule([-0.105, 0.48, 0], 0.068, 0.78);     // Perna E
+      addCapsule([0.105, 0.48, 0], 0.068, 0.78);      // Perna D
+
+      bodyOutlineGroup.userData.material = mat;
+    }
+
+    function buildSchematicSkeleton() {
+      // 1. Crânio
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 20), mat);
+        cranium.scale.set(0.88, 1.06, 1.02);
+        cranium.position.set(0, 1.68, -0.008);
+        g.add(cranium);
+
+        const maxilla = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.062, 0.075), mat);
+        maxilla.position.set(0, 1.605, 0.036);
+        g.add(maxilla);
+
+        const mandible = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.045, 14), mat);
+        mandible.position.set(0, 1.56, 0.032);
+        g.add(mandible);
+
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
+        [-0.032, 0.032].forEach((x) => {
+          const orbit = new THREE.Mesh(new THREE.SphereGeometry(0.017, 12, 10), eyeMat);
+          orbit.position.set(x, 1.655, 0.078);
+          g.add(orbit);
+        });
+        registerBoneGroup('cranio', g);
+      }
+
+      // 2. Coluna Vertebral (7C + 12T + 5L + sacro + cóccix)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        const totalSegments = 24; // 7 cervicais, 12 torácicas e 5 lombares (sacro/cóccix são agregados abaixo).
+        for (let i = 0; i < totalSegments; i++) {
+          const t = i / (totalSegments - 1); // 0 = lombar baixa, 1 = cervical alta
+          const y = 1.02 + t * 0.54;
+          const z = -0.055 + Math.sin(t * Math.PI * 2) * 0.016;
+          const radius = 0.025 - t * 0.009;
+          const v = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, 0.017, 12), mat);
+          v.position.set(0, y, z);
+          g.add(v);
+
+          const spinous = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.012, 0.026), mat);
+          spinous.position.set(0, y - 0.003, z - radius - 0.01);
+          g.add(spinous);
+        }
+
+        const sacrum = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.11, 6), mat);
+        sacrum.rotation.x = Math.PI;
+        sacrum.scale.set(1, 1, 0.45);
+        sacrum.position.set(0, 0.955, -0.055);
+        g.add(sacrum);
+
+        const coccyx = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.045, 5), mat);
+        coccyx.rotation.x = Math.PI;
+        coccyx.position.set(0, 0.89, -0.05);
+        g.add(coccyx);
+
+        registerBoneGroup('coluna', g);
+      }
+
+      // 3. Esterno
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        const manubrium = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.045, 0.014), mat);
+        manubrium.position.set(0, 1.43, 0.095);
+        g.add(manubrium);
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.115, 0.012), mat);
+        body.position.set(0, 1.35, 0.102);
+        g.add(body);
+
+        const xiphoid = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.03, 4), mat);
+        xiphoid.rotation.x = Math.PI;
+        xiphoid.position.set(0, 1.278, 0.10);
+        g.add(xiphoid);
+
+        registerBoneGroup('esterno', g);
+      }
+
+      // 4. Costelas (12 pares)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        for (let i = 0; i < 12; i++) {
+          const yBack = 1.445 - i * 0.021;
+          const yFront = yBack - 0.022;
+          const width = 0.095 + Math.sin((i / 11) * Math.PI * 0.85) * 0.055;
+          const depth = 0.088 + Math.sin((i / 11) * Math.PI * 0.8) * 0.025;
+          const isFloating = i >= 10;
+          const isFalse = i >= 7 && i < 10;
+
+          [-1, 1].forEach((side) => {
+            const pts = [
+              new THREE.Vector3(side * 0.018, yBack, -0.055),
+              new THREE.Vector3(side * width * 0.85, yBack - 0.005, -0.03),
+              new THREE.Vector3(side * width, (yBack + yFront) * 0.5, 0.028),
+            ];
+            if (!isFloating) {
+              pts.push(
+                new THREE.Vector3(
+                  side * (isFalse ? 0.055 : 0.022),
+                  isFalse ? yFront + 0.028 : yFront,
+                  depth
+                )
+              );
+            }
+            const curve = new THREE.CatmullRomCurve3(pts);
+            const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.0052, 7, false), mat);
+            g.add(tube);
+          });
+        }
+        registerBoneGroup('costelas', g);
+      }
+
+      // 5. Clavículas
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(side * 0.022, 1.45, 0.092),
+            new THREE.Vector3(side * 0.095, 1.462, 0.08),
+            new THREE.Vector3(side * 0.185, 1.45, 0.015),
+          ]);
+          g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.0075, 8, false), mat));
+        });
+        registerBoneGroup('clavicula', g);
+      }
+
+      // 6. Escápulas
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const blade = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.145, 3), mat);
+          blade.rotation.x = Math.PI;
+          blade.scale.set(0.85, 1, 0.22);
+          blade.position.set(side * 0.115, 1.375, -0.088);
+          g.add(blade);
+        });
+        registerBoneGroup('escapula', g);
+      }
+
+      // 7. Úmeros
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          g.add(makeLongBone([side * 0.20, 1.43, 0.0], [side * 0.215, 1.12, 0.0], 0.022, 0.018, mat));
+        });
+        registerBoneGroup('umero', g);
+      }
+
+      // 8. Rádios (laterais em posição anatômica)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          g.add(makeLongBone([side * 0.228, 1.105, 0.005], [side * 0.245, 0.855, 0.012], 0.011, 0.013, mat));
+        });
+        registerBoneGroup('radio', g);
+      }
+
+      // 9. Ulnas (mediais em posição anatômica)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          g.add(makeLongBone([side * 0.202, 1.112, -0.004], [side * 0.215, 0.858, -0.002], 0.013, 0.009, mat));
+        });
+        registerBoneGroup('ulna', g);
+      }
+
+      // 10. Ossos da Mão
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const carpus = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.028, 0.018), mat);
+          carpus.position.set(side * 0.23, 0.835, 0.006);
+          g.add(carpus);
+
+          for (let f = 0; f < 5; f++) {
+            const offset = (f - 2) * 0.0105 * side;
+            const len = f === 0 ? 0.065 : f === 2 ? 0.105 : 0.092;
+            const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0032, len, 8), mat);
+            finger.position.set(side * 0.23 + offset, 0.818 - len / 2, 0.008);
+            g.add(finger);
+          }
+        });
+        registerBoneGroup('maos', g);
+      }
+
+      // 11. Pelve / Ossos do Quadril
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const ilium = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), mat);
+          ilium.scale.set(0.75, 1.05, 0.55);
+          ilium.position.set(side * 0.105, 0.965, -0.005);
+          ilium.rotation.z = side * -0.25;
+          g.add(ilium);
+
+          const ischium = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.012, 8, 16), mat);
+          ischium.position.set(side * 0.072, 0.89, 0.025);
+          ischium.rotation.y = side * 0.35;
+          g.add(ischium);
+        });
+
+        const pubis = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.026, 0.022), mat);
+        pubis.position.set(0, 0.895, 0.062);
+        g.add(pubis);
+
+        registerBoneGroup('pelve', g);
+      }
+
+      // 12. Fêmures
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          // Colo + cabeça femoral
+          g.add(makeLongBone([side * 0.108, 0.905, 0.005], [side * 0.145, 0.875, 0.0], 0.023, 0.019, mat));
+          // Diáfise femoral
+          g.add(makeLongBone([side * 0.145, 0.875, 0.0], [side * 0.098, 0.49, 0.0], 0.019, 0.024, mat));
+        });
+        registerBoneGroup('femur', g);
+      }
+
+      // 13. Patelas
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const patella = new THREE.Mesh(new THREE.SphereGeometry(0.021, 14, 12), mat);
+          patella.scale.set(1, 1.1, 0.55);
+          patella.position.set(side * 0.098, 0.495, 0.034);
+          g.add(patella);
+        });
+        registerBoneGroup('patela', g);
+      }
+
+      // 14. Tíbias (mediais)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          g.add(makeLongBone([side * 0.094, 0.465, 0.0], [side * 0.088, 0.085, 0.0], 0.022, 0.017, mat));
+        });
+        registerBoneGroup('tibia', g);
+      }
+
+      // 15. Fíbulas (laterais)
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          g.add(makeLongBone([side * 0.122, 0.45, -0.012], [side * 0.114, 0.075, -0.008], 0.011, 0.011, mat));
+        });
+        registerBoneGroup('fibula', g);
+      }
+
+      // 16. Ossos do Pé
+      {
+        const g = new THREE.Group();
+        const mat = createBoneMaterial();
+        [-1, 1].forEach((side) => {
+          const tarsus = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.042, 0.085), mat);
+          tarsus.position.set(side * 0.095, 0.038, 0.015);
+          g.add(tarsus);
+
+          const forefoot = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.024, 0.11), mat);
+          forefoot.position.set(side * 0.096, 0.022, 0.10);
+          g.add(forefoot);
+        });
+        registerBoneGroup('pes', g);
+      }
+    }
+    function updateVisualHighlights() {
+      boneGroups.forEach((group, id) => {
+        const isSelected = id === selectedBoneId;
+        group.traverse((child) => {
+          if (!child.isMesh || !child.material) return;
+          if (isSelected) {
+            child.material.color.setHex(0x38bdf8);
+            child.material.emissive.setHex(0x0c4a6e);
+            child.material.transparent = false;
+            child.material.opacity = 1;
+          } else {
+            child.material.color.setHex(0xe9e2d0);
+            child.material.emissive.setHex(0x000000);
+            child.material.transparent = isolateMode && Boolean(selectedBoneId);
+            child.material.opacity = isolateMode && selectedBoneId ? 0.18 : 1;
+          }
+          child.material.needsUpdate = true;
+        });
+      });
+    }
+
+    function selectBone(boneId) {
+      const bone = boneMap.get(boneId);
+      if (!bone) return;
+      selectedBoneId = boneId;
+      updateVisualHighlights();
+      renderList();
+
+      detailCard.innerHTML = `
+        <h2>${bone.name}</h2>
+        <p class="latin">${bone.latin}</p>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span>Divisão</span>
+            <strong>${bone.divisionLabel}</strong>
+          </div>
+          <div class="meta-box">
+            <span>Classificação</span>
+            <strong>${bone.classification}</strong>
+          </div>
+          <div class="meta-box" style="grid-column: 1 / -1;">
+            <span>Contagem de referência do grupo</span>
+            <strong>${bone.countText}</strong>
+          </div>
+        </div>
+        <p class="detail-text"><strong>Articulações:</strong> ${bone.joints}</p>
+        <p class="detail-text"><strong>Função:</strong> ${bone.functionText}</p>
+        <p class="detail-text"><strong>Nota:</strong> Contagem geral para estudo; a cena é esquemática e não valida características clínicas.</p>
+      `;
+    }
+
+    function renderList() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = BONES_DATA.filter((bone) => {
+        if (activeFilter !== 'all' && bone.division !== activeFilter) return false;
+        if (!query) return true;
+        return (
+          bone.name.toLowerCase().includes(query) ||
+          bone.latin.toLowerCase().includes(query) ||
+          bone.classification.toLowerCase().includes(query)
+        );
+      });
+
+      boneListEl.innerHTML = '';
+      filtered.forEach((bone) => {
+        const li = document.createElement('li');
+        li.className = `bone-item${bone.id === selectedBoneId ? ' selected' : ''}`;
+        li.innerHTML = `
+          <div>
+            <strong>${bone.name}</strong>
+            <small>${bone.latin} • ${bone.classification}</small>
+          </div>
+          <span class="count-pill">${bone.division === 'axial' ? 'Axial' : 'Apend.'}</span>
+        `;
+        li.addEventListener('click', () => selectBone(bone.id));
+        boneListEl.appendChild(li);
+      });
+    }
+
+    // Raycaster com filtro de arraste para não disparar seleção ao girar a câmera
+    const raycaster = new THREE.Raycaster();
+    const pointerDownPos = new THREE.Vector2();
+
+    renderer.domElement.addEventListener('pointerdown', (event) => {
+      pointerDownPos.set(event.clientX, event.clientY);
+    });
+
+    renderer.domElement.addEventListener('pointerup', (event) => {
+      const dist = Math.hypot(event.clientX - pointerDownPos.x, event.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(pickableMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.boneId) {
+        selectBone(hits[0].object.userData.boneId);
+      }
+    });
+
+    // Controles de câmera e interface
+    function setCameraView(x, y, z) {
+      camera.position.set(x, y, z);
+      controls.target.set(0, 0.92, 0);
+      controls.update();
+    }
+
+    document.getElementById('btn-frame').addEventListener('click', () => setCameraView(0, 1.0, 2.75));
+    document.getElementById('btn-front').addEventListener('click', () => setCameraView(0, 0.96, 2.45));
+    document.getElementById('btn-back').addEventListener('click', () => setCameraView(0, 0.96, -2.45));
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.multiplyScalar(0.82);
+      if (dir.length() >= controls.minDistance) {
+        camera.position.copy(controls.target).add(dir);
+        controls.update();
+      }
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.multiplyScalar(1.22);
+      if (dir.length() <= controls.maxDistance) {
+        camera.position.copy(controls.target).add(dir);
+        controls.update();
+      }
+    });
+
+    isolateBtn.addEventListener('click', () => {
+      isolateMode = !isolateMode;
+      isolateBtn.classList.toggle('active', isolateMode);
+      updateVisualHighlights();
+    });
+
+    bodyOpacityInput.addEventListener('input', () => {
+      const mat = bodyOutlineGroup.userData.material;
+      if (mat) {
+        const val = Number(bodyOpacityInput.value) / 100;
+        mat.opacity = val;
+        bodyOutlineGroup.visible = val > 0.01;
+      }
+    });
+
+    searchInput.addEventListener('input', renderList);
+
+    document.querySelectorAll('.filter-row button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-row button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    });
+    resizeObserver.observe(host);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    async function init() {
+      buildBodyOutline();
+      buildSchematicSkeleton();
+      modeBadge.textContent = 'Modelo esquemático • sem validação clínica';
+
+      renderList();
+      loadingOverlay.style.display = 'none';
+      animate();
+    }
+
+    init();
+</script>
+</body>
+</html>

@@ -69,11 +69,26 @@ MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicializa�
 - O leitor lê QR, EAN/UPC, Code 128 e Data Matrix, com câmera ou imagem. A decodificação não prova autenticidade nem identifica medicamento automaticamente: uma embalagem só é relacionada ao catálogo quando houver associação validada em `medicine_barcodes`. Nunca use o leitor como confirmação para administrar medicamento.
 - `medications` mantém os resumos educativos manuais existentes; `anvisa_medicines` é o catálogo regulatório importado e separado.
 
+## Atlas anatômicos
+
+`frontend/atlas.html` usa uma interface imersiva adaptada para celular: cena escura em tela cheia, seleção na lista ou por toque, enquadramento, isolamento, ocultação/restauração e ajuste de transparência. A cena carrega somente as malhas de referência de corpo e órgãos que estão em `frontend/models/`; não inclui, por exemplo, rede vascular completa, baço, nem as estruturas detalhadas vistas em alguns atlas comerciais. Os modelos BodyParts3D são de referência masculina, simplificados, com atribuição/licença CC BY-SA 2.1 Japão descritas em `frontend/models/ATRIBUICAO.md`. `frontend/atlas-ossos.html` continua sendo um esquema 3D feito de formas geométricas aproximadas e organiza informações em 16 grupos. A contagem adulta clássica (206; 80 axiais e 126 apendiculares) é informativa: o visualizador não modela 206 ossos individualmente e o repositório não inclui malhas ósseas verificadas. Nenhum dos atlas é validado para diagnóstico, planejamento ou decisão clínica.
+
 ## Hospedagem
 
 O GitHub pode armazenar o código e publicar o frontend estático via GitHub Pages; ele **não executa** a API Node nem o MySQL. O frontend hospedado deve apontar para uma API Node pública em HTTPS, e `CORS_ORIGIN` deve incluir o domínio exato dessa página. Para que todos os recursos funcionem publicamente, publique API e banco em serviços próprios, configure as variáveis secretas e permita no CORS apenas o domínio do frontend. Nunca envie `.env`, senhas ou dados pessoais para o repositório.
 
 
+## Instalar no celular (PWA)
+
+Depois que as alterações forem integradas à `main` e o workflow **Publicar app web instalável** terminar com sucesso, abra no celular a página do GitHub Pages do projeto:
+
+`https://horaquytsume.github.io/estudo-saude-fullstack/`
+
+- **Android:** abra o link no Chrome e escolha **Instalar app** (ou **Adicionar à tela inicial**) no menu do navegador.
+- **iPhone:** abra o link no Safari, toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
+
+O pacote é um PWA: não é um APK nem um app publicado na Play Store/App Store. O shell e os arquivos estáticos podem ser mantidos em cache para abrir offline depois da primeira visita. **Consultas do catálogo Anvisa e resolução de códigos QR precisam de uma API Node.js e banco MySQL hospedados, acessíveis por HTTPS**; o GitHub Pages publica apenas a interface. A URL da API pode ser configurada na aba Remédios. A câmera QR depende de HTTPS e permissão do dispositivo. Não são armazenadas respostas de API no cache offline.
+
 ## Testes automáticos
 
-A CI testa a calculadora didática e verifica a sintaxe da API. Isso não cobre integração com MySQL, execução da interface, validação clínica nem testes de segurança; não use a calculadora para tratamento.
+A CI executa testes unitários da calculadora Python e testes HTTP do backend (com banco mockado em Node), valida a carga do schema em MySQL 8.4, constrói as imagens Docker e faz um smoke test da API contra MySQL. Esses testes não validam o conteúdo clínico, as formas do atlas, todos os navegadores, desempenho sob carga nem a segurança completa; não use o software para tratamento.
