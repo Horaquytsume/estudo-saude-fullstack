@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Estudo Saúde">
 <meta name="description" content="Material interativo de estudo de anatomia, medicamentos e procedimentos de enfermagem.">
 <title>Estudo Saúde</title>
 <style>
@@ -302,6 +308,15 @@ function toggleTheme(){var n=theme()==="dark"?"light":"dark";document.documentEl
 function draw(){$("ana").className=tab=="ana"?"card":"hide";if(tab=="ana"){size();$("v").innerHTML=""}else if(tab=="med")med();else sim()}
 nav();try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}
 info(false);olist();draw();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {
+      console.warn('Não foi possível habilitar o modo instalável/offline.');
+    });
+  });
+}
 </script>
 </body>
 </html>

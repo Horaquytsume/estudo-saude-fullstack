@@ -78,6 +78,17 @@ MySQL guarda os dados em volume persistente `mysql_data`. A primeira inicializa�
 O GitHub pode armazenar o código e publicar o frontend estático via GitHub Pages; ele **não executa** a API Node nem o MySQL. O frontend hospedado deve apontar para uma API Node pública em HTTPS, e `CORS_ORIGIN` deve incluir o domínio exato dessa página. Para que todos os recursos funcionem publicamente, publique API e banco em serviços próprios, configure as variáveis secretas e permita no CORS apenas o domínio do frontend. Nunca envie `.env`, senhas ou dados pessoais para o repositório.
 
 
+## Instalar no celular (PWA)
+
+Depois que as alterações forem integradas à `main` e o workflow **Publicar app web instalável** terminar com sucesso, abra no celular a página do GitHub Pages do projeto:
+
+`https://horaquytsume.github.io/estudo-saude-fullstack/`
+
+- **Android:** abra o link no Chrome e escolha **Instalar app** (ou **Adicionar à tela inicial**) no menu do navegador.
+- **iPhone:** abra o link no Safari, toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
+
+O pacote é um PWA: não é um APK nem um app publicado na Play Store/App Store. O shell e os arquivos estáticos podem ser mantidos em cache para abrir offline depois da primeira visita. **Consultas do catálogo Anvisa e resolução de códigos QR precisam de uma API Node.js e banco MySQL hospedados, acessíveis por HTTPS**; o GitHub Pages publica apenas a interface. A URL da API pode ser configurada na aba Remédios. A câmera QR depende de HTTPS e permissão do dispositivo. Não são armazenadas respostas de API no cache offline.
+
 ## Testes automáticos
 
 A CI executa testes unitários da calculadora Python e testes HTTP do backend (com banco mockado em Node), valida a carga do schema em MySQL 8.4, constrói as imagens Docker e faz um smoke test da API contra MySQL. Esses testes não validam o conteúdo clínico, as formas do atlas, todos os navegadores, desempenho sob carga nem a segurança completa; não use o software para tratamento.
