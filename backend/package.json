@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "import:anvisa": "python ../database/imports/import_anvisa_medicines.py"
+    "import:anvisa": "python3 ../database/imports/import_anvisa_medicines.py",
+    "test": "node --test ../tests/server.test.js"
   },
   "engines": {
     "node": ">=18"
