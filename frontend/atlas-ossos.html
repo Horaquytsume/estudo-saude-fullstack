@@ -6,14 +6,14 @@
 <title>Estudo Saúde — Atlas Ósseo Esquemático 3D</title>
 <style>
     :root {
-      --bg: #0b1220;
-      --surface: #121c2e;
-      --surface-2: #19263d;
-      --border: #263654;
-      --text: #e6edf7;
-      --muted: #93a4c3;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
+      --bg: #08090b;
+      --surface: #15171a;
+      --surface-2: #202328;
+      --border: #3a3e45;
+      --text: #f4f5f7;
+      --muted: #b4b8bf;
+      --accent: #d9dde3;
+      --accent-soft: rgba(217, 221, 227, 0.14);
       --warn-bg: rgba(245, 158, 11, 0.14);
       --warn-border: rgba(245, 158, 11, 0.45);
       --warn-text: #fcd34d;
@@ -78,7 +78,7 @@
       font-weight: 600;
     }
 .disclaimer {
-      background: #111827;
+      background: #101216;
       border-bottom: 1px solid var(--border);
       padding: 8px 18px;
       font-size: 0.8rem;
@@ -143,7 +143,7 @@
       width: 100%;
       min-height: 460px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #182742 0%, #090f1c 75%);
+      background: radial-gradient(circle at 50% 35%, #202328 0%, #08090b 75%);
     }
 
     #loading-overlay {
@@ -332,8 +332,8 @@
     }
 
     :root {
-      --bg:#07090d; --surface:#11151b; --surface-2:#181e26; --border:#29313c;
-      --text:#edf2f7; --muted:#97a3b3; --accent:#58d6c5; --accent-soft:rgba(88,214,197,.13);
+      --bg:#08090b; --surface:#15171a; --surface-2:#202328; --border:#3a3e45;
+      --text:#f4f5f7; --muted:#b4b8bf; --accent:#d9dde3; --accent-soft:rgba(217,221,227,.14);
       --warn-bg:rgba(245,158,11,.12); --warn-border:rgba(245,158,11,.42); --warn-text:#f7ca70;
       --ok-bg:rgba(16,185,129,.12); --ok-border:rgba(16,185,129,.4); --ok-text:#6ee7b7;
     }
@@ -342,7 +342,7 @@
     .header-left,.header-actions {display:flex;align-items:center;gap:13px;}
     .header-titles h1 {font-size:1rem;letter-spacing:.01em;font-weight:680;}
     .header-titles p {font-size:.64rem;letter-spacing:.12em;color:#8f9baa;margin-top:3px;}
-    .brand-mark {width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,#163831,#12201f);font-size:1.05rem;border:1px solid #2a5f57;}
+    .brand-mark {width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,#202328,#14161a);font-size:1.05rem;border:1px solid #3a3e45;}
     .icon-button,.search-launch {height:38px;min-width:38px;border:1px solid #2a3039;border-radius:11px;background:#151a21;color:#dfe7ed;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;font:inherit;transition:.16s ease;}
     .icon-button:hover,.search-launch:hover,.toolbar button:hover,.dock button:hover {border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
     .search-launch {padding:0 12px;color:#aab5c2;font-size:.8rem;}
@@ -352,11 +352,11 @@
     .tool-rail {display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 8px;background:#0d1015;border-right:1px solid #222832;}
     .rail-button {width:46px;min-height:47px;border:1px solid transparent;border-radius:13px;background:transparent;color:#8793a1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:1.02rem;}
     .rail-button span:last-child {font-size:.57rem;letter-spacing:.01em;}
-    .rail-button:hover,.rail-button.active {color:var(--accent);background:var(--accent-soft);border-color:#28594f;}
+    .rail-button:hover,.rail-button.active {color:var(--accent);background:var(--accent-soft);border-color:#c3c7ce;}
     .viewer-pane {min-width:0;min-height:620px;border-right:1px solid #222832;background:#050608;}
     .toolbar {padding:10px 14px;background:#0b0e12;border-bottom:1px solid #1e242c;gap:7px;}
     .toolbar button,.dock button {background:#151a20;color:#c8d1da;border:1px solid #2a3039;border-radius:10px;padding:8px 11px;font-size:.76rem;cursor:pointer;transition:.16s ease;}
-    .toolbar button.active,.dock button.active {background:var(--accent-soft);border-color:#347d70;color:var(--accent);}
+    .toolbar button.active,.dock button.active {background:var(--accent-soft);border-color:#d9dde3;color:var(--accent);}
     .toolbar .slider-wrap {margin-left:auto;gap:9px;color:#aab4bf;font-size:.72rem;white-space:nowrap;}
     input[type=range] {accent-color:var(--accent);width:108px;}
     #canvas-host {min-height:520px;background:radial-gradient(ellipse at 50% 42%,#14191d 0%,#080a0c 50%,#030405 100%);}
@@ -388,10 +388,10 @@
     .filter-row button {background:#171c23;border-color:#2b333d;border-radius:9px;}
     .bone-list {padding:8px 10px 14px;}
     .bone-item {padding:10px;border-radius:10px;}
-    .bone-item.selected {background:var(--accent-soft);border-color:#347d70;}
+    .bone-item.selected {background:var(--accent-soft);border-color:#d9dde3;}
     .count-pill {border-color:#303944;}
     footer {background:#0d1015;border-color:#222832;font-size:.7rem;line-height:1.5;}
-    .multi-note {font-size:.7rem;color:var(--accent);padding:7px 12px;border-bottom:1px solid #26312f;background:#101a19;display:none;}
+    .multi-note {font-size:.7rem;color:var(--accent);padding:7px 12px;border-bottom:1px solid #30343a;background:#14161a;display:none;}
     .multi-on .multi-note {display:block;}
     @media (max-width:1050px) { main {grid-template-columns:58px minmax(0,1fr) 300px;} }
     @media (max-width:760px) {
