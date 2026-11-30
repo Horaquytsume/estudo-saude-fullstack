@@ -1,11 +1,12 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v1';
+const CACHE_NAME = 'estudo-saude-pwa-v2';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
   './index.html',
   './atlas.html',
   './atlas-ossos.html',
+  './atlas-ossos-detalhado.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -34,6 +35,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin === APP_BASE.origin && url.pathname.startsWith(APP_BASE.pathname + 'api/')) return;
+
+  if (url.origin === APP_BASE.origin && url.pathname.endsWith('/Skeleton_NIH3D.glb')) {
+    // The optional 9.2 MiB detailed mesh is intentionally not precached or copied into the offline cache.
+    event.respondWith(fetch(request));
+    return;
+  }
 
   if (url.origin === APP_BASE.origin) {
     event.respondWith((async () => {
