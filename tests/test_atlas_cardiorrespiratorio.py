@@ -39,6 +39,12 @@ class AtlasCardiorrespiratorioTests(unittest.TestCase):
         self.assertIn('./atlas-animado-3d.html', self.doc.links)
         self.assertIn('./atlas-cardiorrespiratorio.html', animated)
 
+    def test_cenario_zero_e_aviso_de_escopo(self):
+        for token in ('zeroAlert', 'zeroHeart', 'resetHeart', 'zeroScenario()', 'min="0" max="180"', 'parada cardíaca simulada', '192 (SAMU)', 'Isto não diagnostica uma pessoa'):
+            self.assertIn(token, self.html)
+        self.assertIn("$('stepHeart').disabled=z", self.html)
+        self.assertIn("if(zeroScenario()){line(ctx", self.html)
+
     def test_interactions_and_scientific_scope_are_explicit(self):
         for text in ('Avançar passo', 'condução elétrica', 'zoom didático dos alvéolos', '4D” aqui significa desenho esquemático'):
             self.assertIn(text, self.html)
