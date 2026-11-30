@@ -33,7 +33,7 @@ class AtlasCardiorrespiratorioTests(unittest.TestCase):
         self.assertEqual(self.doc.scripts, [None], 'A página deve continuar sem bibliotecas externas obrigatórias.')
 
     def test_interactions_and_scientific_scope_are_explicit(self):
-        for text in ('Avançar fase', 'condução elétrica', 'zoom didático dos alvéolos', '4D” aqui significa desenho esquemático'):
+        for text in ('Avançar passo', 'condução elétrica', 'zoom didático dos alvéolos', '4D” aqui significa desenho esquemático'):
             self.assertIn(text, self.html)
         for url in ('https://www.ncbi.nlm.nih.gov/books/NBK459327/', 'https://www.ncbi.nlm.nih.gov/books/NBK539907/'):
             self.assertIn(url, self.doc.links)
