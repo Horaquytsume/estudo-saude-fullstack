@@ -334,9 +334,20 @@
 <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
       }
     }
+</script>
+<script>
+  // Se o módulo 3D ou suas dependências CDN falharem, não deixe o overlay carregar indefinidamente.
+  window.addEventListener('error', (event) => {
+    const overlay = document.getElementById('loading-overlay');
+    if (!overlay || overlay.dataset.failed === 'true') return;
+    overlay.dataset.failed = 'true';
+    overlay.setAttribute('role', 'alert');
+    overlay.textContent = 'Não foi possível carregar o visualizador 3D. Verifique a conexão e recarregue a página.';
+  });
 </script>
 </head>
 <body>
