@@ -716,6 +716,7 @@
     const searchInput = document.getElementById('search-input');
     const isolateBtn = document.getElementById('btn-isolate');
     const bodyOpacityInput = document.getElementById('body-opacity');
+    const defaultDetailMarkup = detailCard.innerHTML;
 
     // Cena Three.js
     const scene = new THREE.Scene();
@@ -1129,8 +1130,8 @@
         group.traverse((child) => {
           if (!child.isMesh || !child.material) return;
           if (isSelected) {
-            child.material.color.setHex(0x38bdf8);
-            child.material.emissive.setHex(0x0c4a6e);
+            child.material.color.setHex(0x58d6c5);
+            child.material.emissive.setHex(0x164a43);
             child.material.transparent = false;
             child.material.opacity = 1;
           } else {
@@ -1155,23 +1156,22 @@
       updateVisualHighlights();
       renderList();
       updateFocusCard();
+      const hideButton = document.getElementById('btn-hide-selected');
+      hideButton.disabled = false;
+      hideButton.classList.toggle('active', hiddenBoneIds.has(boneId));
+      hideButton.setAttribute('aria-pressed', String(hiddenBoneIds.has(boneId)));
 
+      renderDetailsCard(bone);
+    }
+
+    function renderDetailsCard(bone) {
       detailCard.innerHTML = `
         <h2>${bone.name}</h2>
         <p class="latin">${bone.latin}</p>
         <div class="meta-grid">
-          <div class="meta-box">
-            <span>Divisão</span>
-            <strong>${bone.divisionLabel}</strong>
-          </div>
-          <div class="meta-box">
-            <span>Classificação</span>
-            <strong>${bone.classification}</strong>
-          </div>
-          <div class="meta-box" style="grid-column: 1 / -1;">
-            <span>Contagem de referência do grupo</span>
-            <strong>${bone.countText}</strong>
-          </div>
+          <div class="meta-box"><span>Divisão</span><strong>${bone.divisionLabel}</strong></div>
+          <div class="meta-box"><span>Classificação</span><strong>${bone.classification}</strong></div>
+          <div class="meta-box" style="grid-column: 1 / -1;"><span>Contagem de referência do grupo</span><strong>${bone.countText}</strong></div>
         </div>
         <p class="detail-text"><strong>Articulações:</strong> ${bone.joints}</p>
         <p class="detail-text"><strong>Função:</strong> ${bone.functionText}</p>
@@ -1246,7 +1246,12 @@
       isolateBtn.setAttribute('aria-pressed', String(isolateMode));
       document.getElementById('btn-multi').classList.toggle('active', multiSelectMode);
       document.body.classList.toggle('multi-on', multiSelectMode);
-      document.getElementById('btn-hide-selected').classList.toggle('active', selectedBoneId && hiddenBoneIds.has(selectedBoneId));
+      const hideButton = document.getElementById('btn-hide-selected');
+      hideButton.classList.toggle('active', Boolean(selectedBoneId && hiddenBoneIds.has(selectedBoneId)));
+      hideButton.disabled = !selectedBoneId;
+      hideButton.setAttribute('aria-pressed', String(Boolean(selectedBoneId && hiddenBoneIds.has(selectedBoneId))));
+      if (selectedBoneId && boneMap.has(selectedBoneId)) renderDetailsCard(boneMap.get(selectedBoneId));
+      else detailCard.innerHTML = defaultDetailMarkup;
       updateVisualHighlights(); renderList(); updateFocusCard(); syncLayerDisplay();
     }
     function updateFocusCard() {
@@ -1284,6 +1289,10 @@
       camera.position.set(0,1,2.75); controls.target.set(0,.92,0); controls.update();
       applyState({...captureState(), selected:[], primary:null, isolate:false, hidden:[], opacity:14, multi:false, camera:[0,1,2.75], target:[0,.92,0]});
     });
+    [bodyOpacityInput, layerLevel].forEach(input => {
+      input.addEventListener('pointerdown', saveHistory);
+      input.addEventListener('keydown', event => { if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) saveHistory(); });
+    });
     document.getElementById('layer-down').addEventListener('click', () => changeLayer(Number(bodyOpacityInput.value)-5));
     document.getElementById('layer-up').addEventListener('click', () => changeLayer(Number(bodyOpacityInput.value)+5));
     layerLevel.addEventListener('input', () => {
@@ -1304,6 +1313,7 @@
       const btn=document.getElementById('btn-hide-selected');
       btn.classList.toggle('active',hiddenBoneIds.has(selectedBoneId));
       btn.setAttribute('aria-pressed',String(hiddenBoneIds.has(selectedBoneId)));
+      updateVisualHighlights();
     });
     function toggleInterface() {
       const hidden=document.body.classList.toggle('interface-hidden');
@@ -1365,6 +1375,7 @@
     document.getElementById('btn-back').addEventListener('click', () => setCameraView(0, 0.96, -2.45));
 
     document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      saveHistory();
       const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
       dir.multiplyScalar(0.82);
       if (dir.length() >= controls.minDistance) {
@@ -1374,6 +1385,7 @@
     });
 
     document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      saveHistory();
       const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
       dir.multiplyScalar(1.22);
       if (dir.length() <= controls.maxDistance) {
