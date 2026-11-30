@@ -1,0 +1,21 @@
+/* Calm grayscale visual layer: a locally authored vector backdrop, no remote image requests. */
+body{background-image:linear-gradient(rgba(8,9,11,.93),rgba(8,9,11,.95)),url("./study-background.svg");background-position:center,center;background-size:cover,cover;background-attachment:fixed,fixed}
+:root[data-theme="light"] body{background-image:linear-gradient(rgba(241,242,244,.92),rgba(241,242,244,.95)),url("./study-background.svg")}
+/* Gentle depth is limited to interface surfaces; 3D canvases and SVG anatomy are untouched. */
+.menu-tile,.atlas-hub-card,.explore-header,.btn,nav button,.opt{transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.menu-tile:hover,.atlas-hub-card:hover,.explore-header:hover,.btn:hover,nav button:hover,.opt:hover{transform:perspective(720px) translateY(-2px) rotateX(1deg);box-shadow:0 8px 18px rgba(0,0,0,.24)}
+.menu-tile:active,.btn:active,nav button:active,.opt:active{transform:perspective(720px) translateY(0) scale(.99)}
+/* Small non-modal helper. The panel is bounded on small screens and never covers the center of a model. */
+#study-guide{position:fixed;z-index:1000;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx,var(--text,#f4f5f7));}
+#study-guide-toggle{display:flex;align-items:center;gap:7px;min-height:48px;padding:6px 12px;border:1px solid #626872;border-radius:999px;background:#202328;color:#f4f5f7;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.35)}
+#study-guide-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#study-guide-toggle:focus-visible,#study-guide-close:focus-visible{outline:3px solid #f4f5f7;outline-offset:3px}
+#study-guide-toggle svg{width:32px;height:32px;flex:none}
+#study-guide-panel{position:absolute;right:0;bottom:60px;width:min(340px,calc(100vw - 24px));max-height:min(42dvh,340px);overflow:auto;padding:14px;border:1px solid #626872;border-radius:16px;background:#15171a;color:#f4f5f7;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#study-guide-panel[hidden]{display:none}
+#study-guide-panel h2{margin:0 36px 7px 0;font-size:1rem;line-height:1.35}
+#study-guide-panel p{margin:0 0 8px;color:#d2d5da}
+#study-guide-panel .guide-disclaimer{margin:0;padding-top:7px;border-top:1px solid #3a3e45;font-size:.78rem;color:#b4b8bf}
+#study-guide-close{position:absolute;top:9px;right:9px;min-width:36px;min-height:36px;border:1px solid #626872;border-radius:9px;background:#202328;color:#f4f5f7;font:inherit;font-size:1.15rem;cursor:pointer}
+@media(max-width:520px){#study-guide-panel{max-height:min(40dvh,300px)}#study-guide-toggle{min-height:46px;padding:5px 10px}#study-guide-toggle svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.menu-tile,.atlas-hub-card,.explore-header,.btn,nav button,.opt,#study-guide-toggle{transition:none!important;transform:none!important;scroll-behavior:auto!important} .menu-tile:hover,.atlas-hub-card:hover,.explore-header:hover,.btn:hover,nav button:hover,.opt:hover,#study-guide-toggle:hover{transform:none!important}}
