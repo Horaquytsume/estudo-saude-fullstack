@@ -16,7 +16,7 @@ class FullMenuTests(unittest.TestCase):
   self.assertIn('uma API externa configurada',s)
  def test_sw_navigation_refresh_and_same_page_offline_fallback(self):
   s=(ROOT/'frontend/sw.js').read_text(encoding='utf-8')
-  self.assertIn('estudo-saude-pwa-v6',s)
+  self.assertIn('estudo-saude-pwa-v8',s)
   self.assertIn("request.mode === 'navigate'",s)
   self.assertIn('cache.match(request, {ignoreSearch: true})',s)
   self.assertLess(s.index('if (url.origin === APP_BASE.origin && request.mode'),s.index('const cached = await cache.match(request);'))
