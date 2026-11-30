@@ -1,5 +1,5 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v5';
+const CACHE_NAME = 'estudo-saude-pwa-v6';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
@@ -41,6 +41,25 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === APP_BASE.origin && url.pathname.endsWith('/Skeleton_NIH3D.glb')) {
     // The optional 9.2 MiB detailed mesh is intentionally not precached or copied into the offline cache.
     event.respondWith(fetch(request));
+    return;
+  }
+
+  // Navigation prefers the current published page; offline falls back only to the
+  // matching cached page, not to an unrelated screen. Query parameters are kept
+  // in the browser address so module deep links still select the right view.
+  if (url.origin === APP_BASE.origin && request.mode === 'navigate' && url.pathname.startsWith(APP_BASE.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await cache.match(request, {ignoreSearch: true});
+        if (cached) return cached;
+        throw error;
+      }
+    })());
     return;
   }
 
