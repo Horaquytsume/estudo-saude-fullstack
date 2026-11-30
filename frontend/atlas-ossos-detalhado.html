@@ -128,6 +128,7 @@
         modelRoot.rotation.x = -Math.PI / 2;
         modelRoot.traverse((item) => {
           if (!item.isMesh) return;
+          if (!item.geometry.attributes.normal) item.geometry.computeVertexNormals();
           item.material = new THREE.MeshStandardMaterial({color:0xe6dfce, roughness:0.62, metalness:0.02, side:THREE.DoubleSide});
         });
         result.scene.add(modelRoot);
