@@ -308,10 +308,11 @@ function theme(){var t=document.documentElement.getAttribute("data-theme");retur
 function themeLabel(){$("themeBtn").textContent=theme()==="dark"?"☀️ Tema":"🌙 Tema"}
 function toggleTheme(){var n=theme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("estudo-saude-theme",n)}catch(e){}themeLabel()}
 (function(){try{var t=localStorage.getItem("estudo-saude-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}themeLabel()})();
-function draw(){var menu=tab==="home"||tab==="bones"||tab==="sims";$("explore").hidden=!menu;Array.from(document.querySelectorAll("[data-group]")).forEach(function(group){group.hidden=tab!=="home"&&group.dataset.group!==tab});$("ana").className=tab=="ana"?"card":"hide";$("v").innerHTML="";if(tab=="ana"){size()}else if(tab=="med")med();else if(tab=="sim")sim()}
+var bodyInitialized=false;
+function startBody(){if(bodyInitialized){size();return}bodyInitialized=true;try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}}
+function draw(){var menu=tab==="home"||tab==="bones"||tab==="sims";$("explore").hidden=!menu;Array.from(document.querySelectorAll("[data-group]")).forEach(function(group){group.hidden=tab!=="home"&&group.dataset.group!==tab});$("ana").className=tab=="ana"?"card":"hide";$("v").innerHTML="";if(tab=="ana"){startBody()}else if(tab=="med")med();else if(tab=="sim")sim()}
 $("open-body").addEventListener("click",function(e){e.preventDefault();tab="ana";nav();draw();window.scrollTo(0,0)});
-nav();try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}
-info(false);olist();draw();
+nav();info(false);olist();draw();
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
