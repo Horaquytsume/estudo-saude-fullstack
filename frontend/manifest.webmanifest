@@ -1,16 +1,28 @@
 {
-  "name": "Estudo Saúde",
-  "short_name": "Estudo Saúde",
-  "description": "Aplicativo educacional de anatomia, medicamentos e simulações de enfermagem.",
+  "name": "Teste Rafa Protótipo",
+  "short_name": "Teste Rafa",
+  "description": "Protótipo educacional interativo de anatomia, medicamentos e simulações.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#08090b",
   "theme_color": "#08090b",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
