@@ -1,6 +1,6 @@
-/* Calm grayscale visual layer: a locally authored vector backdrop, no remote image requests. */
-body{background-image:linear-gradient(rgba(8,9,11,.93),rgba(8,9,11,.95)),url("./study-background.svg");background-position:center,center;background-size:cover,cover;background-attachment:fixed,fixed}
-:root[data-theme="light"] body{background-image:linear-gradient(rgba(241,242,244,.92),rgba(241,242,244,.95)),url("./study-background.svg")}
+/* Grayscale hospital photo stays local; strong theme-aware overlays keep text and controls readable. */
+body{background-image:linear-gradient(rgba(8,9,11,.88),rgba(8,9,11,.92)),url("./clinic-background.webp");background-position:center,center;background-size:cover,cover;background-attachment:fixed,fixed}
+:root[data-theme="light"] body{background-image:linear-gradient(rgba(241,242,244,.90),rgba(241,242,244,.94)),url("./clinic-background.webp")}
 /* Gentle depth is limited to interface surfaces; 3D canvases and SVG anatomy are untouched. */
 .menu-tile,.atlas-hub-card,.explore-header,.btn,nav button,.opt{transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 3px 10px rgba(0,0,0,.16)}
 .menu-tile:hover,.atlas-hub-card:hover,.explore-header:hover,.btn:hover,nav button:hover,.opt:hover{transform:perspective(720px) translateY(-2px) rotateX(1deg);box-shadow:0 8px 18px rgba(0,0,0,.24)}
