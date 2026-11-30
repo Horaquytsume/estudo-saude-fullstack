@@ -8,6 +8,7 @@ const CORE_FILES = [
   './atlas-ossos.html',
   './atlas-ossos-detalhado.html',
   './atlas-cardiorrespiratorio.html',
+  './atlas-animado-3d.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
