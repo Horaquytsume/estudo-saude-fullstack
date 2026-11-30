@@ -1,0 +1,45 @@
+from html.parser import HTMLParser
+from pathlib import Path
+import unittest
+
+PAGE = Path(__file__).resolve().parents[1] / 'frontend' / 'atlas-cardiorrespiratorio.html'
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.scripts = []
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        if tag == 'script':
+            self.scripts.append(attrs.get('src'))
+        if tag == 'a':
+            self.links.append(attrs.get('href'))
+
+class AtlasCardiorrespiratorioTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = PAGE.read_text(encoding='utf-8')
+        cls.doc = Document()
+        cls.doc.feed(cls.html)
+
+    def test_unique_ids_and_local_canvas_modules(self):
+        self.assertEqual(len(self.doc.ids), len(set(self.doc.ids)))
+        for element_id in ('heartCanvas', 'lungsCanvas', 'tab-heart', 'tab-lungs', 'view-heart', 'view-lungs'):
+            self.assertIn(element_id, self.doc.ids)
+        self.assertEqual(self.doc.scripts, [None], 'A página deve continuar sem bibliotecas externas obrigatórias.')
+
+    def test_interactions_and_scientific_scope_are_explicit(self):
+        for text in ('Avançar fase', 'condução elétrica', 'zoom didático dos alvéolos', '4D” aqui significa desenho esquemático'):
+            self.assertIn(text, self.html)
+        for url in ('https://www.ncbi.nlm.nih.gov/books/NBK459327/', 'https://www.ncbi.nlm.nih.gov/books/NBK539907/'):
+            self.assertIn(url, self.doc.links)
+        self.assertIn('não um ECG real', self.html)
+        self.assertIn('não calcula volumes ou pressões', self.html)
+        self.assertIn('Planejado', self.html)
+
+if __name__ == '__main__':
+    unittest.main()
