@@ -50,8 +50,7 @@
       status.setAttribute('role', 'alert');
       status.textContent = message || 'O visualizador 3D não conseguiu iniciar. Tente novamente ou volte ao atlas ósseo esquemático.';
     }
-    window.addEventListener('error', (event) => {
-      if (event.target && event.target !== window) return;
+    window.addEventListener('error', () => {
       showModelError('Falha ao carregar o visualizador/CDN. Verifique a conexão e tente novamente; o atlas esquemático continua disponível.');
     });
     window.addEventListener('unhandledrejection', () => {
