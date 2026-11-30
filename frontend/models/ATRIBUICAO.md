@@ -17,6 +17,6 @@ A nomenclatura dos lobos e dos rins segue os IDs do Foundational Model of Anatom
 
 ## Malha óssea opcional do NIH 3D
 
-“Human Skeleton”, autoria atribuída a My Segmenter, NIH 3D, entrada [3DPX-016838](https://3d.nih.gov/entries/3DPX-016838), licenciada sob [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). O arquivo `Skeleton_NIH3D.glb` foi baixado da entrada oficial e mantido sem alterações; o visualizador aplica apenas transformação de orientação, escala e material em tempo de execução. Atribuição: My Segmenter, “Human Skeleton”, NIH 3D 3DPX-016838, CC BY 4.0.
+“Human Skeleton”, autoria atribuída a My Segmenter, NIH 3D, entrada [3DPX-016838](https://3d.nih.gov/entries/3DPX-016838), licenciada sob [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). O arquivo `Skeleton_NIH3D.glb` foi baixado da entrada oficial e mantido sem alterações; o visualizador aplica transformação de orientação, escala, cálculo de normais e material em tempo de execução. Atribuição: My Segmenter, “Human Skeleton”, NIH 3D 3DPX-016838, CC BY 4.0.
 
 O GLB oficial tem cerca de 9,2 MiB e contém uma única malha; não é segmentado por osso. Por isso, é carregado apenas quando solicitado na página `atlas-ossos-detalhado.html` e não substitui o atlas esquemático nem oferece seleção/rótulo individual de ossos.
