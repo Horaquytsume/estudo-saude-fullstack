@@ -22,6 +22,7 @@
   function close(){if(!panel||panel.hidden)return;panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.focus({preventScroll:true});}
   function mount(){
     if(document.getElementById("study-guide"))return;
+    if(/^atlas/.test(pageKey()))document.body.classList.add("guide-fullscreen");
     widget=document.createElement("aside");widget.id="study-guide";widget.innerHTML='<button id="study-guide-toggle" type="button" aria-expanded="false" aria-controls="study-guide-panel" aria-label="Abrir guia ilustrado de uso">'+nurse+'<span>Dicas</span></button><section id="study-guide-panel" aria-labelledby="study-guide-title" hidden><button id="study-guide-close" type="button" aria-label="Fechar dicas">×</button><h2 id="study-guide-title">Guia de uso</h2><p id="study-guide-copy" aria-live="polite"></p><p class="guide-disclaimer">Personagem ilustrativa, não profissional de saúde. Material para estudo.</p></section>';
     document.body.appendChild(widget);toggle=widget.querySelector("#study-guide-toggle");panel=widget.querySelector("#study-guide-panel");title=widget.querySelector("#study-guide-title");copy=widget.querySelector("#study-guide-copy");paint();
     toggle.addEventListener("click",function(){var open=panel.hidden;panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));if(open){paint();document.getElementById("study-guide-close").focus()}});
