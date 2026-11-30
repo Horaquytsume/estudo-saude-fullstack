@@ -189,6 +189,106 @@ app.get('/api/medicines/qr', async (req, res, next) => {
   }
 });
 
+
+// Assistente educacional por OpenAI Responses API. A chave existe apenas no servidor.
+const aiRateLimits = new Map();
+const AI_LIMIT_WINDOW_MS = 60 * 1000;
+const AI_LIMIT_REQUESTS = 8;
+const AI_SYSTEM_INSTRUCTIONS = [
+  'Você é um assistente educacional do projeto Estudo Saúde, em português brasileiro.',
+  'Explique anatomia, fisiologia e o funcionamento do aplicativo de forma simples, com escopo didático.',
+  'Não diagnostique, não interprete valores de simulação como medições reais, não prescreva e não recomende medicamentos, doses ou tratamentos.',
+  'Se houver pergunta sobre sintomas, diagnóstico, tratamento ou dose, explique brevemente que isso depende de avaliação de profissional de saúde e redirecione para informação geral segura.',
+  'Em uma possível emergência no Brasil, oriente ligar para o SAMU pelo 192.',
+  'Não solicite nomes, documentos, dados de saúde identificáveis ou outros dados pessoais. Não repita dados pessoais que apareçam na conversa.',
+  'As animações e modelos deste projeto são simplificações educacionais, sem validação clínica.'
+].join(' ');
+
+function allowAiRequest(ip) {
+  const now = Date.now();
+  let state = aiRateLimits.get(ip);
+  if (!state || now - state.startedAt >= AI_LIMIT_WINDOW_MS) {
+    state = { startedAt: now, count: 0 };
+    aiRateLimits.set(ip, state);
+  }
+  state.count += 1;
+  if (aiRateLimits.size > 2000) {
+    for (const [key, value] of aiRateLimits) {
+      if (now - value.startedAt >= AI_LIMIT_WINDOW_MS) aiRateLimits.delete(key);
+    }
+  }
+  return state.count <= AI_LIMIT_REQUESTS;
+}
+
+app.post('/api/ai/chat', async (req, res) => {
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(503).json({ error: 'Assistente IA não configurado no servidor.' });
+  }
+  if (!allowAiRequest(req.ip || req.socket.remoteAddress || 'unknown')) {
+    return res.status(429).json({ error: 'Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente.' });
+  }
+
+  const messages = req.body && req.body.messages;
+  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 10) {
+    return res.status(400).json({ error: 'Envie de 1 a 10 mensagens recentes.' });
+  }
+  let totalChars = 0;
+  const input = [];
+  for (const item of messages) {
+    if (!item || !['user', 'assistant'].includes(item.role) || typeof item.content !== 'string') {
+      return res.status(400).json({ error: 'Formato de conversa inválido.' });
+    }
+    const content = item.content.trim();
+    if (!content || content.length > 1200) {
+      return res.status(400).json({ error: 'Cada mensagem deve ter entre 1 e 1.200 caracteres.' });
+    }
+    totalChars += content.length;
+    input.push({ role: item.role, content });
+  }
+  if (totalChars > 6000 || input[input.length - 1].role !== 'user') {
+    return res.status(400).json({ error: 'Conversa muito longa ou sem uma pergunta nova.' });
+  }
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
+        instructions: AI_SYSTEM_INSTRUCTIONS,
+        input,
+        max_output_tokens: 500,
+        store: false,
+      }),
+      signal: AbortSignal.timeout(25000),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (response.status === 429) {
+        return res.status(503).json({ error: 'A API de IA está sem créditos disponíveis ou atingiu um limite. Verifique o uso e o faturamento da API.' });
+      }
+      if (response.status === 401 || response.status === 403) {
+        return res.status(503).json({ error: 'A chave ou as permissões da API de IA precisam ser verificadas no servidor.' });
+      }
+      return res.status(502).json({ error: 'Não foi possível obter uma resposta da API de IA.' });
+    }
+    const text = typeof data.output_text === 'string' ? data.output_text : (data.output || [])
+      .flatMap((item) => item.content || [])
+      .filter((item) => item.type === 'output_text' && typeof item.text === 'string')
+      .map((item) => item.text).join('\n').trim();
+    if (!text) return res.status(502).json({ error: 'A API de IA retornou uma resposta vazia. Tente novamente.' });
+    return res.json({ reply: text, model: data.model || process.env.OPENAI_MODEL || 'gpt-4.1-mini' });
+  } catch (error) {
+    if (error.name === 'TimeoutError' || error.name === 'AbortError') {
+      return res.status(504).json({ error: 'A resposta da IA demorou demais. Tente novamente.' });
+    }
+    return res.status(502).json({ error: 'Não foi possível conectar à API de IA.' });
+  }
+});
+
 // Mantido desabilitado até implementação de autenticação e autorização por usuário.
 app.get('/api/user/:id', (_req, res) =>
   res.status(503).json({ error: 'Recurso de usuário indisponível: autenticação ainda não implementada.' })
