@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .atlas-hub-link{display:inline-block;margin-top:auto;padding:8px 10px;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none;font-weight:650}
 .atlas-hub-link:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
 @media(max-width:520px){.atlas-hub-grid{grid-template-columns:1fr}}
+nav{flex-wrap:wrap}nav button{min-width:94px}.explore-header{padding:20px;background:linear-gradient(135deg,var(--ac2),var(--card));border-radius:16px;border:1px solid var(--bd);margin-bottom:14px}.explore-header h2{font-size:1.25rem;margin:2px 0 4px}.explore-header p{margin:0;color:var(--mut)}.menu-group{margin:20px 0}.menu-group h2{font-size:1.08rem;margin:0 0 4px}.menu-group>p{margin:0 0 10px;color:var(--mut);font-size:.88rem}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:16px;color:var(--tx);text-decoration:none;min-height:145px;box-shadow:0 3px 12px rgba(0,0,0,.04)}.menu-tile:hover,.menu-tile:focus-visible{border-color:var(--ac);transform:translateY(-2px)}.menu-icon{font-size:1.6rem;line-height:1}.menu-tile strong{font-size:1rem}.menu-tile small{font-size:.82rem;color:var(--mut);line-height:1.4}.menu-open{margin-top:auto;color:var(--ac);font-weight:700}.menu-tile:focus-visible{outline:3px solid var(--ac);outline-offset:2px}@media(max-width:520px){.menu-grid{grid-template-columns:1fr}.menu-tile{min-height:0}.menu-open{margin-top:5px}}@media(prefers-reduced-motion:reduce){.menu-tile:hover{transform:none}}
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
@@ -63,26 +64,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <header class="topbar"><h1>🩺 Estudo Saúde</h1><button class="btn theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 Tema</button></header>
 <nav id="nav" aria-label="Módulos do estudo"></nav>
 <p class="warn safety"><b>Material educacional.</b> Não substitui avaliação, prescrição, bula oficial nem protocolos institucionais. Não use para tomar decisões de tratamento ou administrar medicamentos.</p>
+<section id="explore" aria-label="Menu de estudo">
+ <div class="explore-header"><h2>O que você quer explorar?</h2><p>Escolha uma opção para abrir e interagir. Cada visualização é um módulo separado.</p></div>
+ <section class="menu-group" data-group="organs"><h2>🫀 Corpo e órgãos</h2><p>Modelos de referência com seleção de estruturas.</p><div class="menu-grid">
+ <a class="menu-tile" href="#corpo" id="open-body"><span class="menu-icon">🧍</span><strong>Corpo interativo</strong><small>Visualização esquemática com órgãos e esqueleto.</small><span class="menu-open">Explorar →</span></a>
+ <a class="menu-tile" href="./atlas.html"><span class="menu-icon">🫀</span><strong>Atlas de órgãos 3D</strong><small>11 malhas de seis tipos de órgão; toque para ver detalhes.</small><span class="menu-open">Abrir atlas →</span></a></div></section>
+ <section class="menu-group" data-group="bones"><h2>🦴 Esqueletos</h2><p>Escolha uma versão do atlas ósseo.</p><div class="menu-grid">
+ <a class="menu-tile" href="./atlas-ossos.html"><span class="menu-icon">🦴</span><strong>Esqueleto esquemático</strong><small>16 grupos ósseos aproximados para explorar.</small><span class="menu-open">Abrir esqueleto →</span></a>
+ <a class="menu-tile" href="./atlas-ossos-detalhado.html"><span class="menu-icon">💀</span><strong>Esqueleto detalhado</strong><small>Modelo adicional NIH opcional, carregado sob demanda; não separa os ossos.</small><span class="menu-open">Abrir esqueleto →</span></a></div></section>
+ <section class="menu-group" data-group="sims"><h2>▶ Simulações interativas</h2><p>Abra uma por vez para mexer nos controles e acompanhar as animações didáticas.</p><div class="menu-grid">
+ <a class="menu-tile" href="./atlas-cardiorrespiratorio.html?sistema=coracao"><span class="menu-icon">❤️</span><strong>Coração em movimento</strong><small>Ajuste o ritmo, veja o fluxo e teste o cenário de zero batimentos.</small><span class="menu-open">Abrir simulação →</span></a>
+ <a class="menu-tile" href="./atlas-cardiorrespiratorio.html?sistema=respiracao"><span class="menu-icon">🫁</span><strong>Respiração em movimento</strong><small>Ajuste o ritmo e explore o diafragma e os alvéolos em 2D.</small><span class="menu-open">Abrir simulação →</span></a>
+ <a class="menu-tile" href="./atlas-animado-3d.html"><span class="menu-icon">🧬</span><strong>Órgãos em movimento 3D</strong><small>Gire o modelo e controle animações ilustrativas de coração e pulmões.</small><span class="menu-open">Abrir 3D →</span></a></div></section>
+ <p class="warn safety">Modelos e movimentos são simplificados, sem validação clínica. As simulações não medem nem diagnosticam pacientes reais. Recursos 3D exigem WebGL.</p>
+</section>
 <div id="ana" class="card">
- <section class="atlas-hub-grid" aria-label="Atlas anatômicos 3D">
-  <article class="atlas-hub-card">
-   <h2>Atlas de órgãos 3D</h2>
-   <p>Visualização de referência com malhas de órgãos incluídas no projeto. Estruturas e cores são simplificadas; não representa todas as variações anatômicas.</p>
-   <a class="atlas-hub-link" href="./atlas.html">Abrir atlas de órgãos →</a>
-  </article>
-  <article class="atlas-hub-card">
-   <h2>Atlas ósseo 3D esquemático</h2>
-   <p>Grupos ósseos didáticos e geometria aproximada. Não são 206 ossos individualizados, não há malhas ósseas validadas no projeto e não serve para uso clínico.</p>
-   <a class="atlas-hub-link" href="./atlas-ossos.html">Abrir atlas ósseo →</a>
-  </article>
-  <article class="atlas-hub-card">
-   <h2>Fisiologia em movimento · 4D</h2>
-   <p>Explore coração e pulmões em movimento 3D ilustrativo. Há também diagramas leves 2D com explicações e zoom alveolar.</p>
-   <a class="atlas-hub-link" href="./atlas-animado-3d.html">Abrir corpo 3D animado →</a>
-   <a class="lnk" href="./atlas-cardiorrespiratorio.html">Abrir diagramas leves 2D →</a>
-  </article>
- </section>
- <p class="warn safety"><b>Limite importante:</b> ambos os visualizadores são materiais educacionais simplificados; não substituem atlas anatômico validado, exame de imagem ou avaliação profissional.</p>
+ <h2>Modelo corporal simplificado</h2><p class="mut">Escolha órgãos ou esqueleto, toque nas estruturas e arraste para girar. Visualização didática aproximada.</p>
  <div class="row"><button class="btn on" id="m_o" onclick="setMode('o')">Órgãos</button><button class="btn" id="m_s" onclick="setMode('s')">Esqueleto</button><button class="btn" id="m_b" onclick="setMode('b')">Lado a lado</button></div>
  <div class="row"><button class="btn on" id="bf" onclick="setSex('f')">Corpo feminino</button><button class="btn" id="bm" onclick="setSex('m')">Corpo masculino</button></div>
  <div style="position:relative"><canvas id="cv" role="img" aria-label="Modelo 3D do corpo humano com órgãos"></canvas><svg id="lb" style="position:absolute;left:0;top:0;pointer-events:none"></svg></div>
@@ -95,8 +92,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-var flt="all",tab="ana",sex="f",mode="o",selId=null,last=0,dirty=1,orgQuery="";
-var T=[["ana","Corpo 3D"],["med","Remédios"],["sim","Simulações"]];
+var flt="all",tab="home",sex="f",mode="o",selId=null,last=0,dirty=1,orgQuery="";
+var T=[["home","Menu"],["ana","Corpo"],["bones","Esqueletos"],["sims","Simulações"],["med","Remédios"],["sim","Procedimentos"]];
 var ORG=[
 {id:"cer",n:"Cérebro",c:0xf0a8c0,d:"Centro de comando do corpo. Controla movimentos, pensamentos, memória, emoções e funções vitais como respiração e batimentos, enviando ordens pelos nervos. Dica: o AVC acontece quando falta sangue ou há sangramento em uma parte dele."},
 {id:"tra",n:"Traqueia",c:0xcfe3f2,d:"Tubo reforçado por anéis de cartilagem que leva o ar da laringe até os pulmões, dividindo-se em dois brônquios."},
@@ -311,9 +308,11 @@ function theme(){var t=document.documentElement.getAttribute("data-theme");retur
 function themeLabel(){$("themeBtn").textContent=theme()==="dark"?"☀️ Tema":"🌙 Tema"}
 function toggleTheme(){var n=theme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("estudo-saude-theme",n)}catch(e){}themeLabel()}
 (function(){try{var t=localStorage.getItem("estudo-saude-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}themeLabel()})();
-function draw(){$("ana").className=tab=="ana"?"card":"hide";if(tab=="ana"){size();$("v").innerHTML=""}else if(tab=="med")med();else sim()}
-nav();try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}
-info(false);olist();draw();
+var bodyInitialized=false;
+function startBody(){if(bodyInitialized){size();return}bodyInitialized=true;try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}}
+function draw(){var menu=tab==="home"||tab==="bones"||tab==="sims";$("explore").hidden=!menu;Array.from(document.querySelectorAll("[data-group]")).forEach(function(group){group.hidden=tab!=="home"&&group.dataset.group!==tab});$("ana").className=tab=="ana"?"card":"hide";$("v").innerHTML="";if(tab=="ana"){startBody()}else if(tab=="med")med();else if(tab=="sim")sim()}
+$("open-body").addEventListener("click",function(e){e.preventDefault();tab="ana";nav();draw();window.scrollTo(0,0)});
+nav();info(false);olist();draw();
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
