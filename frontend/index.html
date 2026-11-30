@@ -58,6 +58,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 nav{flex-wrap:wrap}nav button{min-width:94px}.explore-header{padding:20px;background:linear-gradient(135deg,var(--ac2),var(--card));border-radius:16px;border:1px solid var(--bd);margin-bottom:14px}.explore-header h2{font-size:1.25rem;margin:2px 0 4px}.explore-header p{margin:0;color:var(--mut)}.menu-group{margin:20px 0}.menu-group h2{font-size:1.08rem;margin:0 0 4px}.menu-group>p{margin:0 0 10px;color:var(--mut);font-size:.88rem}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:16px;color:var(--tx);text-decoration:none;min-height:145px;box-shadow:0 3px 12px rgba(0,0,0,.04)}.menu-tile:hover,.menu-tile:focus-visible{border-color:var(--ac);transform:translateY(-2px)}.menu-icon{font-size:1.6rem;line-height:1}.menu-tile strong{font-size:1rem}.menu-tile small{font-size:.82rem;color:var(--mut);line-height:1.4}.menu-open{margin-top:auto;color:var(--ac);font-weight:700}.menu-tile:focus-visible{outline:3px solid var(--ac);outline-offset:2px}@media(max-width:520px){.menu-grid{grid-template-columns:1fr}.menu-tile{min-height:0}.menu-open{margin-top:5px}}@media(prefers-reduced-motion:reduce){.menu-tile:hover{transform:none}}
 
 nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-width:0;overflow-wrap:anywhere}button.menu-tile{width:100%;text-align:left;cursor:pointer;font:inherit}button.menu-tile .menu-open{font-size:.95rem}.menu-tile{min-height:0}.menu-group{margin:16px 0}.explore-header{padding:16px}nav button{min-height:44px}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on,:root:not([data-theme="light"]) .btn.on{color:#072b27}}:root[data-theme="dark"] nav button.on,:root[data-theme="dark"] .btn.on{color:#072b27}
+
+.ai-panel{max-width:680px;margin:0 auto}.ai-log{min-height:180px;max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:10px 0}.ai-message{padding:10px 12px;border-radius:12px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere}.ai-message.user{align-self:flex-end;background:var(--ac);color:#fff}.ai-message.assistant{align-self:flex-start;background:var(--ac2);border:1px solid var(--bd)}.ai-form textarea{width:100%;min-height:82px;resize:vertical;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}.ai-form .row{align-items:center}.ai-note{font-size:13px;color:var(--mut)}.ai-state{min-height:22px;color:var(--mut);font-size:14px}
+
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
@@ -79,6 +82,7 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-wi
  <a class="menu-tile" href="./atlas-cardiorrespiratorio.html?sistema=respiracao"><span class="menu-icon">🫁</span><strong>Respiração em movimento</strong><small>Ajuste o ritmo e explore o diafragma e os alvéolos em 2D.</small><span class="menu-open">Abrir simulação →</span></a>
  <a class="menu-tile" href="./atlas-animado-3d.html"><span class="menu-icon">🧬</span><strong>Órgãos em movimento 3D</strong><small>Gire o modelo e controle animações ilustrativas de coração e pulmões.</small><span class="menu-open">Abrir 3D →</span></a></div></section>
  <section class="menu-group" data-group="study"><h2>💊 Remédios e procedimentos</h2><p>Consulte o guia de estudos ou escolha um exercício para começar.</p><div class="menu-grid">
+ <button class="menu-tile" type="button" id="open-ai"><span class="menu-icon">✨</span><strong>Assistente IA de estudos</strong><small>Tire dúvidas didáticas sobre anatomia, fisiologia e o próprio projeto.</small><span class="menu-open">Abrir assistente →</span></button>
  <button class="menu-tile" type="button" id="open-medicines"><span class="menu-icon">💊</span><strong>Guia de medicamentos</strong><small>Pesquise o guia, consulte o catálogo e abra o leitor de códigos.</small><span class="menu-open">Abrir guia →</span></button>
  <button class="menu-tile" type="button" data-procedure="0"><span class="menu-icon">🧼</span><strong>Higienização das mãos</strong><small>Exercício de sequência de passos.</small><span class="menu-open">Iniciar exercício →</span></button>
  <button class="menu-tile" type="button" data-procedure="1"><span class="menu-icon">🩺</span><strong>Aferição da pressão arterial</strong><small>Exercício de sequência de passos.</small><span class="menu-open">Iniciar exercício →</span></button>
@@ -104,7 +108,7 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-wi
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 var flt="all",tab="home",sex="f",mode="o",selId=null,last=0,dirty=1,orgQuery="";
-var T=[["home","Menu"],["ana","Corpo"],["bones","Esqueletos"],["sims","Simulações"],["med","Remédios"],["sim","Procedimentos"]];
+var T=[["home","Menu"],["ana","Corpo"],["bones","Esqueletos"],["sims","Simulações"],["med","Remédios"],["sim","Procedimentos"],["ai","Assistente IA"]];
 var ORG=[
 {id:"cer",n:"Cérebro",c:0xf0a8c0,d:"Centro de comando do corpo. Controla movimentos, pensamentos, memória, emoções e funções vitais como respiração e batimentos, enviando ordens pelos nervos. Dica: o AVC acontece quando falta sangue ou há sangramento em uma parte dele."},
 {id:"tra",n:"Traqueia",c:0xcfe3f2,d:"Tubo reforçado por anéis de cartilagem que leva o ar da laringe até os pulmões, dividindo-se em dois brônquios."},
@@ -307,6 +311,8 @@ function go(){var f=found(qv());
  $("res").innerHTML=f.length?f.map(function(x){return mcard(x.m)}).join(""):'<div class="card med-empty">Não encontrei esse medicamento no conteúdo atual. Consulte a bula oficial ou um profissional habilitado.</div>'}
 /* ---------- Simulações ---------- */
 var P=null,step=0,wrong=0;
+var aiMessages=[];
+function configuredAiApiBase(){try{return localStorage.getItem("estudo-saude-api")||""}catch(e){return ""}}
 function sim(){
  if(P===null){$("v").innerHTML='<div class="card"><b>Escolha um procedimento</b><p class="mut">Monte a sequência correta, passo a passo, como em um treino com o professor.</p>'+SIM.map(function(p,i){return '<button class="opt" onclick="P='+i+';step=0;wrong=0;sim()">'+p.t+'</button>'}).join("")+'</div>';return}
  var p=SIM[P],done=p.s.slice(0,step).map(function(s,i){return '<div class="done">'+(i+1)+'. '+s+'</div>'}).join("");
@@ -315,14 +321,27 @@ function sim(){
  var opts=[p.s[step]].concat(others.slice(0,2)).sort(function(){return Math.random()-.5});
  $("v").innerHTML='<div class="card"><b>'+p.t+'</b><p class="mut">Passo '+(step+1)+' de '+p.s.length+'. Qual é o próximo passo?</p>'+done+opts.map(function(o){return '<button class="opt" onclick="ans(this,'+(o==p.s[step])+')">'+o+'</button>'}).join("")+'<div id="fb"></div></div>'}
 function ans(b,ok){if(ok){step++;sim()}else{wrong++;b.className="opt er";$("fb").innerHTML='<p class="mut">Ainda não. Pense na ordem segura do procedimento e tente de novo.</p>'}}
+function renderAiChat(){
+ var log=aiMessages.map(function(m){return '<div class="ai-message '+(m.role==='user'?'user':'assistant')+'">'+esc(m.content)+'</div>'}).join("");
+ $("v").innerHTML='<section class="card ai-panel"><h2>✨ Assistente IA de estudos</h2><p class="ai-note">Para funcionar, precisa de um backend Node publicado com a chave guardada no servidor. A pergunta só é enviada quando você aperta Enviar; evite nomes, sintomas identificáveis ou dados pessoais.</p><label class="search-label" for="aiApiBase">Endereço do backend Node</label><div class="row"><input id="aiApiBase" type="url" placeholder="https://seu-backend.example.com" value="'+esc(configuredAiApiBase())+'"><button class="btn" id="saveAiApi" type="button" style="flex:0 0 auto">Salvar</button></div><div class="ai-log" id="aiLog" aria-live="polite">'+(log||'<p class="mut">Pergunte sobre anatomia, fisiologia ou como usar as simulações.</p>')+'</div><form class="ai-form" id="aiForm"><label class="search-label" for="aiInput">Sua pergunta</label><textarea id="aiInput" maxlength="1200" required placeholder="Ex.: Qual é o papel do diafragma na respiração?"></textarea><div class="row"><button class="btn on" id="aiSend" type="submit">Enviar pergunta</button><button class="btn" id="aiClear" type="button">Limpar conversa</button></div></form><p id="aiState" class="ai-state" role="status"></p><p class="warn safety"><b>Material educacional, não orientação clínica.</b> A IA pode errar. Não use para diagnóstico, dose ou decisão de tratamento. O uso envia as mensagens ao serviço de IA e pode gerar cobrança da API conforme a conta configurada.</p></section>';
+ var apiField=$("aiApiBase"),save=$("saveAiApi"),form=$("aiForm"),input=$("aiInput"),send=$("aiSend"),state=$("aiState");
+ save.onclick=function(){var value=apiField.value.trim().replace(/\/$/,"");try{new URL(value);localStorage.setItem("estudo-saude-api",value);state.textContent="Endereço salvo neste navegador."}catch(e){state.textContent="Informe uma URL válida, começando com https:// ou http://."}};
+ $("aiClear").onclick=function(){aiMessages=[];renderAiChat()};
+ form.onsubmit=async function(e){e.preventDefault();var text=input.value.trim();if(!text)return;aiMessages.push({role:"user",content:text});if(aiMessages.length>10)aiMessages=aiMessages.slice(-10);renderAiChat();$("aiState").textContent="Consultando o assistente…";$("aiSend").disabled=true;
+  try{var base=(configuredAiApiBase()||window.location.origin).replace(/\/$/,"");var response=await fetch(base+"/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:aiMessages})});var data=await response.json().catch(function(){return{}});if(!response.ok)throw new Error(data.error||"Não foi possível consultar o assistente.");aiMessages.push({role:"assistant",content:data.reply});if(aiMessages.length>10)aiMessages=aiMessages.slice(-10);renderAiChat();var l=$("aiLog");if(l)l.scrollTop=l.scrollHeight;
+  }catch(err){$("aiState").textContent=err.message||"Falha ao conectar com o backend. Confira o endereço, a configuração do servidor e a conexão.";$("aiSend").disabled=false;return}
+  if($("aiState"))$("aiState").textContent="";if($("aiSend"))$("aiSend").disabled=false;
+ };
+}
 function theme(){var t=document.documentElement.getAttribute("data-theme");return t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
 function themeLabel(){$("themeBtn").textContent=theme()==="dark"?"☀️ Tema":"🌙 Tema"}
 function toggleTheme(){var n=theme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("estudo-saude-theme",n)}catch(e){}themeLabel()}
 (function(){try{var t=localStorage.getItem("estudo-saude-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}themeLabel()})();
 var bodyInitialized=false;
 function startBody(){if(bodyInitialized){size();return}bodyInitialized=true;try{init3()}catch(e){R=null;$("cv").outerHTML='<p class="med-empty">O modelo 3D não está disponível neste dispositivo. Use a lista de órgãos abaixo.</p>';$("lb").remove()}}
-function draw(){var menu=tab==="home"||tab==="bones"||tab==="sims";$("explore").hidden=!menu;Array.from(document.querySelectorAll("[data-group]")).forEach(function(group){group.hidden=tab!=="home"&&group.dataset.group!==tab});$("ana").className=tab=="ana"?"card":"hide";$("v").innerHTML="";if(tab=="ana"){startBody()}else if(tab=="med")med();else if(tab=="sim")sim()}
+function draw(){var menu=tab==="home"||tab==="bones"||tab==="sims";$("explore").hidden=!menu;Array.from(document.querySelectorAll("[data-group]")).forEach(function(group){group.hidden=tab!=="home"&&group.dataset.group!==tab});$("ana").className=tab=="ana"?"card":"hide";$("v").innerHTML="";if(tab=="ana"){startBody()}else if(tab=="med")med();else if(tab=="sim")sim();else if(tab=="ai")renderAiChat()}
 $("open-body").addEventListener("click",function(e){e.preventDefault();tab="ana";nav();draw();window.scrollTo(0,0)});
+$("open-ai").addEventListener("click",function(){tab="ai";nav();draw();window.scrollTo(0,0)});
 $("open-medicines").addEventListener("click",function(){tab="med";nav();draw();window.scrollTo(0,0)});
 Array.from(document.querySelectorAll("[data-procedure]")).forEach(function(button){button.addEventListener("click",function(){P=Number(button.dataset.procedure);step=0;wrong=0;tab="sim";nav();draw();window.scrollTo(0,0)})});
 nav();info(false);olist();draw();
