@@ -1,5 +1,5 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v12';
+const CACHE_NAME = 'estudo-saude-pwa-v13';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
@@ -13,6 +13,7 @@ const CORE_FILES = [
   './guide.css',
   './guide.js',
   './study-background.svg',
+  './clinic-background.webp',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
