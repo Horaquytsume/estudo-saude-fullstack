@@ -129,7 +129,8 @@
         modelRoot.traverse((item) => {
           if (!item.isMesh) return;
           if (!item.geometry.attributes.normal) item.geometry.computeVertexNormals();
-          item.material = new THREE.MeshStandardMaterial({color:0xe6dfce, roughness:0.62, metalness:0.02, side:THREE.DoubleSide});
+          // The source GLB has no normals. A gentle emissive fill keeps the single mesh readable on dim screens even if its lighting normals render poorly.
+          item.material = new THREE.MeshStandardMaterial({color:0xe6dfce, emissive:0x8a8476, emissiveIntensity:0.75, roughness:0.72, metalness:0, side:THREE.DoubleSide});
         });
         result.scene.add(modelRoot);
         const box = new THREE.Box3().setFromObject(modelRoot);
