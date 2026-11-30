@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>Malha óssea detalhada — Estudo Saúde</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121c2e;--line:#263654;--text:#e6edf7;--muted:#afbdd4;--accent:#38bdf8;--warn:#fde68a}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{min-height:100dvh;display:flex;flex-direction:column}a{color:#7dd3fc}button{font:inherit;touch-action:manipulation;border:1px solid var(--line);border-radius:12px;background:#19263d;color:var(--text);padding:11px 15px;min-height:44px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:2px}button:hover{border-color:var(--accent)}
+    header{padding:12px max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line)}header h1{font-size:1.05rem;margin:0}header a{border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-decoration:none;white-space:nowrap}.sub{color:var(--muted);font-size:.82rem;margin-top:2px}
+    .notice{padding:10px 14px;background:#1c2430;border-bottom:1px solid var(--line);color:var(--warn);font-size:.85rem}
+    main{width:min(1040px,100%);margin:0 auto;padding:12px;display:flex;flex:1;flex-direction:column;gap:12px}.stage{position:relative;min-height:46vh;min-height:46dvh;height:58dvh;max-height:740px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#26364d,#090f1c 72%)}canvas{display:block;width:100%;height:100%;touch-action:none}#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#080d17b8;color:var(--text);pointer-events:none}#status[hidden]{display:none}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.controls button{flex:1 1 125px}.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.info h2{font-size:1rem;margin:0 0 8px}.info p{margin:.55em 0;color:var(--muted)}.credit{font-size:.86rem}.small{font-size:.78rem;color:var(--muted)}
+    @media(min-width:800px){main{padding:18px}.stage{height:min(67dvh,760px);min-height:480px}.info{padding:18px}}
+    @media(max-height:560px){.stage{height:48dvh;min-height:220px}.info{padding:10px}}
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header>
+    <a href="./atlas-ossos.html" aria-label="Voltar ao atlas ósseo esquemático">← Atlas ósseo</a>
+    <div><h1>Malha óssea detalhada</h1><div class="sub">Visualização opcional • arquivo de 9,2 MiB carregado somente sob demanda</div></div>
+  </header>
+  <div class="notice"><strong>Limite importante:</strong> este modelo é uma malha única e não permite selecionar ou identificar cada osso. Para nomes e grupos selecionáveis, use o atlas esquemático.</div>
+  <main>
+    <div class="stage" id="stage" aria-label="Visualizador 3D do esqueleto">
+      <div id="status" role="status">O modelo não foi baixado ainda. Toque em “Carregar modelo” para iniciar o download de aproximadamente 9,2 MiB.</div>
+    </div>
+    <div class="controls" aria-label="Controles do modelo">
+      <button id="load" type="button">Carregar modelo (9,2 MiB)</button>
+      <button id="reset" type="button" disabled>Centralizar</button>
+      <button id="front" type="button" disabled>Frente</button>
+      <button id="back" type="button" disabled>Costas</button>
+    </div>
+    <section class="info" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre este modelo</h2>
+      <p>Modelo “Human Skeleton” (NIH 3D, entrada <a href="https://3d.nih.gov/entries/3DPX-016838" target="_blank" rel="noopener">3DPX-016838</a>), criado por <strong>My Segmenter</strong>. A entrada oficial informa licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
+      <p>O arquivo GLB é carregado apenas após o toque no botão. Gire arrastando e use pinça para ampliar no celular. O modelo tem uma malha contínua: não há rótulos por osso, anatomia interna ou seleção anatômica individual. Use a lista interativa do <a href="./atlas-ossos.html">atlas ósseo esquemático</a> para consultar os 16 grupos didáticos; também não representam 206 malhas individuais nem são validação clínica.</p>
+      <p class="credit"><strong>Atribuição:</strong> “Human Skeleton”, My Segmenter, NIH 3D, entrada 3DPX-016838, CC BY 4.0. Arquivo GLB oficial reutilizado sem alterações. <a href="https://3d.nih.gov/entries/3DPX-016838" target="_blank" rel="noopener">Fonte do modelo e metadados</a>.</p>
+      <p class="small">Visualização educacional, não validada para diagnóstico, planejamento ou decisão clínica. O carregamento requer internet e WebGL; se a rede ou o CDN falhar, esta página mostra um aviso sem substituir o atlas leve.</p>
+    </section>
+  </main>
+  <script>
+    function showModelError(message) {
+      const status = document.getElementById('status');
+      if (!status) return;
+      status.hidden = false;
+      status.setAttribute('role', 'alert');
+      status.textContent = message || 'O visualizador 3D não conseguiu iniciar. Tente novamente ou volte ao atlas ósseo esquemático.';
+    }
+    window.addEventListener('error', () => {
+      showModelError('Falha ao carregar o visualizador/CDN. Verifique a conexão e tente novamente; o atlas esquemático continua disponível.');
+    });
+    window.addEventListener('unhandledrejection', () => {
+      showModelError('Falha ao preparar o modelo. Verifique a conexão e tente novamente; o atlas esquemático continua disponível.');
+    });
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const stage = document.getElementById('stage');
+    const status = document.getElementById('status');
+    const loadButton = document.getElementById('load');
+    const resetButton = document.getElementById('reset');
+    const frontButton = document.getElementById('front');
+    const backButton = document.getElementById('back');
+    let renderer, camera, controls, modelRoot, scene;
+    let initialized = false;
+
+    function setStatus(message, role='status') {
+      status.hidden = false;
+      status.textContent = message;
+      status.setAttribute('role', role);
+    }
+    function initialize() {
+      if (initialized) return {scene};
+      try {
+        renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'low-power'});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        stage.prepend(renderer.domElement);
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b1220);
+        camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+        camera.position.set(0, 0, 4.2);
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.minDistance = 1.6;
+        controls.maxDistance = 9;
+        scene.add(new THREE.HemisphereLight(0xf0f6ff, 0x273448, 1.25));
+        const key = new THREE.DirectionalLight(0xffffff, 1.6);
+        key.position.set(3, 5, 5);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0x7dd3fc, 0.55);
+        fill.position.set(-4, 1, -4);
+        scene.add(fill);
+        const resize = () => {
+          const w = Math.max(stage.clientWidth, 1);
+          const h = Math.max(stage.clientHeight, 1);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        window.addEventListener('resize', resize, {passive:true});
+        resize();
+        renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+        initialized = true;
+        return {scene};
+      } catch (error) {
+        setStatus('Não foi possível iniciar WebGL neste navegador/dispositivo. Você ainda pode usar o atlas ósseo esquemático.', 'alert');
+        return false;
+      }
+    }
+
+    loadButton.addEventListener('click', () => {
+      loadButton.disabled = true;
+      setStatus('Baixando e preparando a malha oficial (~9,2 MiB)…');
+      const result = initialize();
+      if (!result) { loadButton.disabled = false; return; }
+      const loader = new GLTFLoader();
+      loader.load('./models/Skeleton_NIH3D.glb', (gltf) => {
+        modelRoot = gltf.scene;
+        modelRoot.rotation.x = -Math.PI / 2;
+        modelRoot.traverse((item) => {
+          if (!item.isMesh) return;
+          item.material = new THREE.MeshStandardMaterial({color:0xe6dfce, roughness:0.62, metalness:0.02, side:THREE.DoubleSide});
+        });
+        result.scene.add(modelRoot);
+        const box = new THREE.Box3().setFromObject(modelRoot);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const scale = 2.5 / Math.max(size.x, size.y, size.z);
+        modelRoot.scale.setScalar(scale);
+        modelRoot.position.copy(center).multiplyScalar(-scale);
+        controls.target.set(0,0,0);
+        camera.position.set(0,0,4.2);
+        controls.update();
+        status.hidden = true;
+        resetButton.disabled = frontButton.disabled = backButton.disabled = false;
+        loadButton.textContent = 'Modelo carregado';
+        loadButton.title = 'A malha foi carregada nesta sessão.';
+      }, (progress) => {
+        if (progress.total) setStatus('Baixando a malha: ' + Math.round(progress.loaded / progress.total * 100) + '%');
+      }, () => {
+        setStatus('Não foi possível baixar o modelo. Verifique a conexão e tente novamente; o atlas esquemático continua disponível.', 'alert');
+        loadButton.disabled = false;
+      });
+    });
+    resetButton.addEventListener('click', () => {
+      if (!camera || !controls) return;
+      controls.target.set(0,0,0); camera.position.set(0,0,4.2); controls.update();
+    });
+    frontButton.addEventListener('click', () => {
+      if (!camera || !controls) return;
+      controls.target.set(0,0,0); camera.position.set(0,0,4.2); controls.update();
+    });
+    backButton.addEventListener('click', () => {
+      if (!camera || !controls) return;
+      controls.target.set(0,0,0); camera.position.set(0,0,-4.2); controls.update();
+    });
+  </script>
+</body>
+</html>
