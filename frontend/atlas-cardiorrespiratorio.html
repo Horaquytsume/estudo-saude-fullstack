@@ -17,6 +17,7 @@
 @media(max-width:480px){.wrap{padding:12px}.panel{padding:10px;border-radius:16px}.tabs{gap:5px}.tab{padding:9px 6px;font-size:.84rem}.tab small{font-size:.65rem}.controls{gap:7px}.control{padding:9px 8px;min-width:0;font-size:.83rem}.side{grid-template-columns:1fr}.side .wide{grid-column:auto}.roadmap{grid-template-columns:1fr 1fr}.org-list{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="./guide.css">
 </head>
 <body>
 <main class="wrap">
@@ -106,5 +107,6 @@ if(new URLSearchParams(location.search).get('sistema')==='respiracao')$('tab-lun
 window.addEventListener('resize',render);document.addEventListener('visibilitychange',function(){last=performance.now()});render();requestAnimationFrame(frame);
 })();
 </script>
+<script src="./guide.js" defer></script>
 </body>
 </html>
