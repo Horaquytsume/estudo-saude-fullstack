@@ -1,5 +1,5 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v2';
+const CACHE_NAME = 'estudo-saude-pwa-v3';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
@@ -7,6 +7,8 @@ const CORE_FILES = [
   './atlas.html',
   './atlas-ossos.html',
   './atlas-ossos-detalhado.html',
+  './atlas-cardiorrespiratorio.html',
+  './atlas-animado-3d.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
