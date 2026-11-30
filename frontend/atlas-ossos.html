@@ -330,6 +330,86 @@
       aside { max-height: none; }
       .slider-wrap { margin-left: 0; }
     }
+
+    :root {
+      --bg:#07090d; --surface:#11151b; --surface-2:#181e26; --border:#29313c;
+      --text:#edf2f7; --muted:#97a3b3; --accent:#58d6c5; --accent-soft:rgba(88,214,197,.13);
+      --warn-bg:rgba(245,158,11,.12); --warn-border:rgba(245,158,11,.42); --warn-text:#f7ca70;
+      --ok-bg:rgba(16,185,129,.12); --ok-border:rgba(16,185,129,.4); --ok-text:#6ee7b7;
+    }
+    body {background:#080a0e; color:var(--text); min-height:100vh;}
+    .app-header {min-height:68px;padding:10px 20px;background:#0d1015;border-bottom:1px solid #222832;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .header-left,.header-actions {display:flex;align-items:center;gap:13px;}
+    .header-titles h1 {font-size:1rem;letter-spacing:.01em;font-weight:680;}
+    .header-titles p {font-size:.64rem;letter-spacing:.12em;color:#8f9baa;margin-top:3px;}
+    .brand-mark {width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,#163831,#12201f);font-size:1.05rem;border:1px solid #2a5f57;}
+    .icon-button,.search-launch {height:38px;min-width:38px;border:1px solid #2a3039;border-radius:11px;background:#151a21;color:#dfe7ed;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;font:inherit;transition:.16s ease;}
+    .icon-button:hover,.search-launch:hover,.toolbar button:hover,.dock button:hover {border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+    .search-launch {padding:0 12px;color:#aab5c2;font-size:.8rem;}
+    .app-header .mode-badge {font-size:.67rem;padding:6px 9px;white-space:nowrap;}
+    .disclaimer {background:#15140f;border-bottom:1px solid #393124;padding:8px 20px;font-size:.74rem;color:#c1b495;line-height:1.45;}
+    main {flex:1;display:grid;grid-template-columns:66px minmax(0,1fr) 350px;min-height:calc(100vh - 126px);background:#080a0e;}
+    .tool-rail {display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 8px;background:#0d1015;border-right:1px solid #222832;}
+    .rail-button {width:46px;min-height:47px;border:1px solid transparent;border-radius:13px;background:transparent;color:#8793a1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:1.02rem;}
+    .rail-button span:last-child {font-size:.57rem;letter-spacing:.01em;}
+    .rail-button:hover,.rail-button.active {color:var(--accent);background:var(--accent-soft);border-color:#28594f;}
+    .viewer-pane {min-width:0;min-height:620px;border-right:1px solid #222832;background:#050608;}
+    .toolbar {padding:10px 14px;background:#0b0e12;border-bottom:1px solid #1e242c;gap:7px;}
+    .toolbar button,.dock button {background:#151a20;color:#c8d1da;border:1px solid #2a3039;border-radius:10px;padding:8px 11px;font-size:.76rem;cursor:pointer;transition:.16s ease;}
+    .toolbar button.active,.dock button.active {background:var(--accent-soft);border-color:#347d70;color:var(--accent);}
+    .toolbar .slider-wrap {margin-left:auto;gap:9px;color:#aab4bf;font-size:.72rem;white-space:nowrap;}
+    input[type=range] {accent-color:var(--accent);width:108px;}
+    #canvas-host {min-height:520px;background:radial-gradient(ellipse at 50% 42%,#14191d 0%,#080a0c 50%,#030405 100%);}
+    #canvas-host canvas {display:block;outline:none;touch-action:none;}
+    .hud-hint {left:15px;bottom:14px;background:rgba(9,12,15,.78);border:1px solid #29313a;border-radius:10px;color:#9aa6b2;font-size:.69rem;}
+    .focus-card {position:absolute;z-index:3;left:16px;top:16px;max-width:min(330px,calc(100% - 32px));padding:10px 13px;border:1px solid rgba(111,130,145,.25);border-radius:13px;background:rgba(15,19,23,.82);backdrop-filter:blur(12px);box-shadow:0 12px 32px #0006;pointer-events:none;}
+    .focus-card small {display:block;color:var(--accent);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px;}
+    .focus-card strong {font-size:.88rem;font-weight:650;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .focus-card span {color:#9ca8b4;font-size:.68rem;display:block;margin-top:3px;}
+    .viewer-dock {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:#0c0f13;border-top:1px solid #20262d;flex-wrap:wrap;}
+    .dock-group {display:flex;align-items:center;gap:6px;}
+    .dock-label {font-size:.62rem;color:#84909d;text-transform:uppercase;letter-spacing:.1em;margin:0 4px;}
+    .dock button {padding:8px 10px;font-size:.7rem;}
+    .layer-control {display:flex;align-items:center;gap:7px;padding:0 5px;color:#aab4bf;font-size:.7rem;}
+    .layer-control input {width:76px;}
+    .layer-control .icon-button {height:30px;min-width:30px;border-radius:8px;font-size:.95rem;}
+    .interface-switch {position:absolute;z-index:12;right:14px;top:14px;padding:8px 11px;border:1px solid #39444e;border-radius:10px;background:#14191fe8;color:#e2e8ee;cursor:pointer;font:inherit;font-size:.72rem;}
+    .interface-hidden .app-header,.interface-hidden .disclaimer,.interface-hidden .tool-rail,.interface-hidden aside,.interface-hidden footer,.interface-hidden .toolbar,.interface-hidden .viewer-dock,.interface-hidden .focus-card,.interface-hidden .hud-hint {display:none!important;}
+    .interface-hidden main {display:block;min-height:100vh;}
+    .interface-hidden .viewer-pane {min-height:100vh;border:0;}
+    .interface-hidden #canvas-host {height:100vh;min-height:100vh;}
+    aside {background:#10141a;max-height:calc(100vh - 126px);}
+    .detail-card {padding:17px 16px;border-color:#252c35;max-height:43%;}
+    .detail-card h2 {font-size:1.02rem;}
+    .latin {color:var(--accent);}
+    .meta-box {background:#171d24;border-color:#2b333d;border-radius:10px;}
+    .list-controls {padding:12px 14px 9px;border-color:#252c35;}
+    .list-controls input {background:#090c10;border-color:#2d3540;border-radius:10px;min-height:40px;}
+    .filter-row button {background:#171c23;border-color:#2b333d;border-radius:9px;}
+    .bone-list {padding:8px 10px 14px;}
+    .bone-item {padding:10px;border-radius:10px;}
+    .bone-item.selected {background:var(--accent-soft);border-color:#347d70;}
+    .count-pill {border-color:#303944;}
+    footer {background:#0d1015;border-color:#222832;font-size:.7rem;line-height:1.5;}
+    .multi-note {font-size:.7rem;color:var(--accent);padding:7px 12px;border-bottom:1px solid #26312f;background:#101a19;display:none;}
+    .multi-on .multi-note {display:block;}
+    @media (max-width:1050px) { main {grid-template-columns:58px minmax(0,1fr) 300px;} }
+    @media (max-width:760px) {
+      .app-header {min-height:60px;padding:9px 12px;}.header-titles h1{font-size:.91rem}.header-actions{gap:7px}.search-launch{width:40px;padding:0;font-size:0}.search-launch::before{content:'⌕';font-size:1.2rem}.app-header .mode-badge{display:none}
+      .disclaimer{padding:8px 12px;font-size:.68rem}
+      main {display:flex;flex-direction:column;min-height:0;}
+      .tool-rail {order:2;flex-direction:row;justify-content:space-around;padding:7px 6px;border:0;border-top:1px solid #242a32;border-bottom:1px solid #222832;}
+      .rail-button {width:auto;flex:1;min-height:43px;gap:1px}.rail-button span:last-child{font-size:.55rem}
+      .viewer-pane {order:1;min-height:0;border:0;border-bottom:1px solid #242a32;}
+      .toolbar {padding:8px;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.toolbar button{white-space:nowrap;padding:7px 9px;font-size:.68rem}.toolbar .slider-wrap{margin-left:0;font-size:.65rem}.toolbar input[type=range]{width:74px}
+      #canvas-host {height:min(58vh,520px);min-height:365px;}
+      .focus-card {left:10px;top:10px;padding:8px 10px;max-width:calc(100% - 20px)}.focus-card strong{font-size:.79rem}.hud-hint{left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:.62rem}
+      .viewer-dock {padding:8px;gap:6px;justify-content:center}.dock-group{gap:4px}.dock button{padding:8px 8px;font-size:.66rem}.dock-label{display:none}.layer-control input{width:58px}
+      aside {order:3;max-height:none}.detail-card{max-height:none;padding:14px}.list-controls{padding:10px 12px 8px}
+      .interface-hidden main {display:block}.interface-hidden .viewer-pane{min-height:100vh}.interface-hidden #canvas-host{height:100vh;min-height:100vh}
+    }
+    @media (max-width:390px) {.viewer-dock{gap:4px}.dock button{padding:7px 6px}.layer-control{gap:4px}.layer-control input{width:48px}.tool-rail{padding-left:2px;padding-right:2px}}
+
 </style>
 <script type="importmap">
     {
@@ -351,13 +431,17 @@
 </script>
 </head>
 <body>
-<header>
-    <div class="brand">
-      <a class="back-link" href="./index.html">← Voltar ao Estudo Saúde</a>
-      <a class="back-link" href="./atlas.html">Atlas de Órgãos 3D</a>
-      <h1>Atlas Ósseo Esquemático 3D</h1>
+<header class="app-header">
+    <div class="header-left">
+      <a class="icon-button" href="./index.html" aria-label="Voltar ao Estudo Saúde" title="Voltar">←</a>
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <div class="header-titles"><h1>Atlas Ósseo</h1><p>ESTUDO ANATÔMICO • MODELO ESQUEMÁTICO</p></div>
     </div>
-    <span id="mode-badge" class="mode-badge">Modelo esquemático • sem validação clínica</span>
+    <div class="header-actions">
+      <button id="top-search-toggle" class="search-launch" type="button" aria-label="Buscar estrutura" title="Buscar estrutura">⌕ <span>Buscar</span></button>
+      <a class="icon-button" href="./atlas.html" aria-label="Abrir Atlas de Órgãos 3D" title="Atlas de órgãos">◉</a>
+      <span id="mode-badge" class="mode-badge">Modelo esquemático • sem validação clínica</span>
+    </div>
 </header>
 
 <div class="disclaimer">
@@ -365,27 +449,41 @@
 </div>
 
 <main>
+    <nav class="tool-rail" aria-label="Ferramentas do atlas">
+      <button class="rail-button active" type="button" data-rail="explore" title="Explorar"><span>⌘</span><span>Explorar</span></button>
+      <button class="rail-button" type="button" data-rail="front" title="Vista frontal"><span>◉</span><span>Frente</span></button>
+      <button class="rail-button" type="button" data-rail="back" title="Vista posterior"><span>◌</span><span>Costas</span></button>
+      <button class="rail-button" type="button" data-rail="isolate" title="Isolar seleção"><span>◎</span><span>Isolar</span></button>
+      <button class="rail-button" type="button" data-rail="details" title="Ir para estruturas"><span>☷</span><span>Lista</span></button>
+    </nav>
     <section class="viewer-pane">
       <div class="toolbar">
-        <button id="btn-frame" type="button">Enquadrar corpo</button>
+        <button id="btn-frame" type="button" title="Centralizar e enquadrar">⌖ Centralizar</button>
         <button id="btn-front" type="button">Frente</button>
         <button id="btn-back" type="button">Costas</button>
-        <button id="btn-zoom-in" type="button">＋ Aproximar</button>
-        <button id="btn-zoom-out" type="button">− Afastar</button>
-        <button id="btn-isolate" type="button">Isolar selecionado</button>
-        <label class="slider-wrap">
-          Contorno corporal
-          <input id="body-opacity" type="range" min="0" max="60" value="14" />
-        </label>
+        <button id="btn-zoom-in" type="button" aria-label="Aproximar">＋ Zoom</button>
+        <button id="btn-zoom-out" type="button" aria-label="Afastar">− Zoom</button>
+        <button id="btn-isolate" type="button" aria-pressed="false">◉ Isolar</button>
+        <button id="btn-multi" type="button" aria-pressed="false">＋ Multiseleção</button>
+        <button id="btn-hide-selected" type="button" aria-pressed="false">◌ Ocultar selecionado</button>
+        <label class="slider-wrap" for="body-opacity">Opacidade da silhueta <input id="body-opacity" type="range" min="0" max="60" value="14" aria-label="Opacidade da silhueta corporal" /></label>
       </div>
 
       <div id="canvas-host">
+        <div class="focus-card" aria-live="polite"><small id="focus-kicker">Estrutura em foco</small><strong id="focus-name">Esqueleto completo</strong><span id="focus-subtitle">16 grupos esquemáticos • gire para explorar</span></div>
+        <button class="interface-switch" id="interface-toggle" type="button" aria-pressed="false">⌜ Ocultar interface</button>
         <div id="loading-overlay">Carregando o atlas ósseo 3D…</div>
-        <div class="hud-hint">Arraste para girar • Roda do mouse para zoom • Clique em um grupo esquemático para ver notas gerais de anatomia</div>
+        <div class="hud-hint">Arraste para girar • Pinça/roda para zoom • Selecione um grupo esquemático</div>
+      </div>
+      <div class="viewer-dock" aria-label="Controles de visualização">
+        <div class="dock-group"><span class="dock-label">Histórico</span><button id="btn-undo" type="button" aria-label="Desfazer" title="Desfazer">↶</button><button id="btn-redo" type="button" aria-label="Refazer" title="Refazer">↷</button><button id="btn-reset" type="button">Reset</button></div>
+        <div class="dock-group layer-control"><span class="dock-label">Camadas</span><button class="icon-button" id="layer-down" type="button" aria-label="Reduzir camada">−</button><input id="layer-level" type="range" min="0" max="60" value="14" aria-label="Nível da silhueta corporal"/><button class="icon-button" id="layer-up" type="button" aria-label="Aumentar camada">＋</button><span id="layer-value">14%</span></div>
+        <button id="interface-toggle-dock" type="button">▣ Interface</button>
       </div>
     </section>
 
     <aside>
+      <div class="multi-note" id="multi-note" aria-live="polite">Multiseleção ativa — toque nos grupos para adicionar ou remover.</div>
       <div class="detail-card" id="detail-card">
         <h2>Explore o sistema esquelético</h2>
         <p class="latin">Esqueleto adulto: contagem didática clássica de 206 ossos</p>
@@ -618,6 +716,7 @@
     const searchInput = document.getElementById('search-input');
     const isolateBtn = document.getElementById('btn-isolate');
     const bodyOpacityInput = document.getElementById('body-opacity');
+    const defaultDetailMarkup = detailCard.innerHTML;
 
     // Cena Three.js
     const scene = new THREE.Scene();
@@ -1026,12 +1125,13 @@
     }
     function updateVisualHighlights() {
       boneGroups.forEach((group, id) => {
-        const isSelected = id === selectedBoneId;
+        const isSelected = selectedBoneIds.has(id);
+        group.visible = !hiddenBoneIds.has(id);
         group.traverse((child) => {
           if (!child.isMesh || !child.material) return;
           if (isSelected) {
-            child.material.color.setHex(0x38bdf8);
-            child.material.emissive.setHex(0x0c4a6e);
+            child.material.color.setHex(0x58d6c5);
+            child.material.emissive.setHex(0x164a43);
             child.material.transparent = false;
             child.material.opacity = 1;
           } else {
@@ -1048,26 +1148,30 @@
     function selectBone(boneId) {
       const bone = boneMap.get(boneId);
       if (!bone) return;
-      selectedBoneId = boneId;
+      saveHistory();
+      if (multiSelectMode) {
+        if (selectedBoneIds.has(boneId)) selectedBoneIds.delete(boneId); else selectedBoneIds.add(boneId);
+        selectedBoneId = [...selectedBoneIds].at(-1) || null;
+      } else { selectedBoneIds.clear(); selectedBoneIds.add(boneId); selectedBoneId = boneId; }
       updateVisualHighlights();
       renderList();
+      updateFocusCard();
+      const hideButton = document.getElementById('btn-hide-selected');
+      hideButton.disabled = false;
+      hideButton.classList.toggle('active', hiddenBoneIds.has(boneId));
+      hideButton.setAttribute('aria-pressed', String(hiddenBoneIds.has(boneId)));
 
+      renderDetailsCard(bone);
+    }
+
+    function renderDetailsCard(bone) {
       detailCard.innerHTML = `
         <h2>${bone.name}</h2>
         <p class="latin">${bone.latin}</p>
         <div class="meta-grid">
-          <div class="meta-box">
-            <span>Divisão</span>
-            <strong>${bone.divisionLabel}</strong>
-          </div>
-          <div class="meta-box">
-            <span>Classificação</span>
-            <strong>${bone.classification}</strong>
-          </div>
-          <div class="meta-box" style="grid-column: 1 / -1;">
-            <span>Contagem de referência do grupo</span>
-            <strong>${bone.countText}</strong>
-          </div>
+          <div class="meta-box"><span>Divisão</span><strong>${bone.divisionLabel}</strong></div>
+          <div class="meta-box"><span>Classificação</span><strong>${bone.classification}</strong></div>
+          <div class="meta-box" style="grid-column: 1 / -1;"><span>Contagem de referência do grupo</span><strong>${bone.countText}</strong></div>
         </div>
         <p class="detail-text"><strong>Articulações:</strong> ${bone.joints}</p>
         <p class="detail-text"><strong>Função:</strong> ${bone.functionText}</p>
@@ -1090,7 +1194,7 @@
       boneListEl.innerHTML = '';
       filtered.forEach((bone) => {
         const li = document.createElement('li');
-        li.className = `bone-item${bone.id === selectedBoneId ? ' selected' : ''}`;
+        li.className = `bone-item${selectedBoneIds.has(bone.id) ? ' selected' : ''}`;
         li.innerHTML = `
           <div>
             <strong>${bone.name}</strong>
@@ -1102,6 +1206,137 @@
         boneListEl.appendChild(li);
       });
     }
+
+    // UI state: selection history, multi-selection, per-group visibility and interface mode.
+    const selectedBoneIds = new Set();
+    const hiddenBoneIds = new Set();
+    let multiSelectMode = false;
+    const focusName = document.getElementById('focus-name');
+    const focusSubtitle = document.getElementById('focus-subtitle');
+    const layerLevel = document.getElementById('layer-level');
+    const layerValue = document.getElementById('layer-value');
+    const undoStack = [];
+    const redoStack = [];
+
+    function captureState() {
+      return { selected:[...selectedBoneIds], primary:selectedBoneId, isolate:isolateMode,
+        hidden:[...hiddenBoneIds], opacity:Number(bodyOpacityInput.value), multi:multiSelectMode,
+        camera:camera.position.toArray(), target:controls.target.toArray() };
+    }
+    function saveHistory() {
+      undoStack.push(captureState());
+      if (undoStack.length > 40) undoStack.shift();
+      redoStack.length = 0;
+      syncHistoryButtons();
+    }
+    function syncHistoryButtons() {
+      document.getElementById('btn-undo').disabled = !undoStack.length;
+      document.getElementById('btn-redo').disabled = !redoStack.length;
+    }
+    function applyState(state) {
+      selectedBoneIds.clear(); state.selected.forEach(id => selectedBoneIds.add(id));
+      selectedBoneId = state.primary;
+      isolateMode = state.isolate; multiSelectMode = state.multi;
+      hiddenBoneIds.clear(); state.hidden.forEach(id => hiddenBoneIds.add(id));
+      bodyOpacityInput.value = String(state.opacity); layerLevel.value = String(state.opacity);
+      const mat = bodyOutlineGroup.userData.material;
+      if (mat) { mat.opacity = state.opacity / 100; bodyOutlineGroup.visible = state.opacity > 1; }
+      camera.position.fromArray(state.camera); controls.target.fromArray(state.target); controls.update();
+      isolateBtn.classList.toggle('active', isolateMode);
+      isolateBtn.setAttribute('aria-pressed', String(isolateMode));
+      document.getElementById('btn-multi').classList.toggle('active', multiSelectMode);
+      document.body.classList.toggle('multi-on', multiSelectMode);
+      const hideButton = document.getElementById('btn-hide-selected');
+      hideButton.classList.toggle('active', Boolean(selectedBoneId && hiddenBoneIds.has(selectedBoneId)));
+      hideButton.disabled = !selectedBoneId;
+      hideButton.setAttribute('aria-pressed', String(Boolean(selectedBoneId && hiddenBoneIds.has(selectedBoneId))));
+      if (selectedBoneId && boneMap.has(selectedBoneId)) renderDetailsCard(boneMap.get(selectedBoneId));
+      else detailCard.innerHTML = defaultDetailMarkup;
+      updateVisualHighlights(); renderList(); updateFocusCard(); syncLayerDisplay();
+    }
+    function updateFocusCard() {
+      const count = selectedBoneIds.size;
+      const bone = boneMap.get(selectedBoneId);
+      focusName.textContent = count > 1 ? `${count} grupos selecionados` : (bone ? bone.name : 'Esqueleto completo');
+      focusSubtitle.textContent = count > 1 ? 'Seleção múltipla • grupos esquemáticos' : (bone ? `${bone.divisionLabel} • foco selecionado` : '16 grupos esquemáticos • gire para explorar');
+      document.getElementById('focus-kicker').textContent = count > 1 ? 'Seleção em foco' : 'Estrutura em foco';
+    }
+    function syncLayerDisplay() {
+      layerLevel.value = bodyOpacityInput.value;
+      layerValue.textContent = `${bodyOpacityInput.value}%`;
+    }
+    function changeLayer(value) {
+      saveHistory();
+      bodyOpacityInput.value = String(Math.max(0,Math.min(60,Number(value))));
+      layerLevel.value = bodyOpacityInput.value;
+      bodyOpacityInput.dispatchEvent(new Event('input',{bubbles:true}));
+      syncLayerDisplay();
+    }
+    document.getElementById('btn-undo').addEventListener('click', () => {
+      if (!undoStack.length) return;
+      redoStack.push(captureState()); applyState(undoStack.pop()); syncHistoryButtons();
+    });
+    document.getElementById('btn-redo').addEventListener('click', () => {
+      if (!redoStack.length) return;
+      undoStack.push(captureState()); applyState(redoStack.pop()); syncHistoryButtons();
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      saveHistory(); selectedBoneIds.clear(); hiddenBoneIds.clear(); selectedBoneId = null;
+      isolateMode = false; multiSelectMode = false;
+      bodyOpacityInput.value = '14'; layerLevel.value = '14';
+      const mat = bodyOutlineGroup.userData.material;
+      if (mat) { mat.opacity = .14; bodyOutlineGroup.visible = true; }
+      camera.position.set(0,1,2.75); controls.target.set(0,.92,0); controls.update();
+      applyState({...captureState(), selected:[], primary:null, isolate:false, hidden:[], opacity:14, multi:false, camera:[0,1,2.75], target:[0,.92,0]});
+    });
+    [bodyOpacityInput, layerLevel].forEach(input => {
+      input.addEventListener('pointerdown', saveHistory);
+      input.addEventListener('keydown', event => { if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) saveHistory(); });
+    });
+    document.getElementById('layer-down').addEventListener('click', () => changeLayer(Number(bodyOpacityInput.value)-5));
+    document.getElementById('layer-up').addEventListener('click', () => changeLayer(Number(bodyOpacityInput.value)+5));
+    layerLevel.addEventListener('input', () => {
+      bodyOpacityInput.value = layerLevel.value;
+      bodyOpacityInput.dispatchEvent(new Event('input',{bubbles:true})); syncLayerDisplay();
+    });
+    document.getElementById('btn-multi').addEventListener('click', () => {
+      saveHistory(); multiSelectMode = !multiSelectMode;
+      document.getElementById('btn-multi').classList.toggle('active',multiSelectMode);
+      document.getElementById('btn-multi').setAttribute('aria-pressed',String(multiSelectMode));
+      document.body.classList.toggle('multi-on',multiSelectMode);
+    });
+    document.getElementById('btn-hide-selected').addEventListener('click', () => {
+      if (!selectedBoneId) return;
+      saveHistory();
+      if (hiddenBoneIds.has(selectedBoneId)) hiddenBoneIds.delete(selectedBoneId); else hiddenBoneIds.add(selectedBoneId);
+      boneGroups.forEach((group,id) => { group.visible = !hiddenBoneIds.has(id); });
+      const btn=document.getElementById('btn-hide-selected');
+      btn.classList.toggle('active',hiddenBoneIds.has(selectedBoneId));
+      btn.setAttribute('aria-pressed',String(hiddenBoneIds.has(selectedBoneId)));
+      updateVisualHighlights();
+    });
+    function toggleInterface() {
+      const hidden=document.body.classList.toggle('interface-hidden');
+      [document.getElementById('interface-toggle'),document.getElementById('interface-toggle-dock')].forEach(btn=>{
+        btn.textContent=hidden?'▣ Mostrar interface':'⌜ Ocultar interface'; btn.setAttribute('aria-pressed',String(hidden));
+      });
+    }
+    document.getElementById('interface-toggle').addEventListener('click',toggleInterface);
+    document.getElementById('interface-toggle-dock').addEventListener('click',toggleInterface);
+    document.getElementById('top-search-toggle').addEventListener('click',()=>{
+      document.getElementById('search-input').focus({preventScroll:true});
+      document.querySelector('aside').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.querySelectorAll('.rail-button').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('.rail-button').forEach(item=>item.classList.toggle('active',item===button));
+      const action=button.dataset.rail;
+      if(action==='front') document.getElementById('btn-front').click();
+      if(action==='back') document.getElementById('btn-back').click();
+      if(action==='isolate') document.getElementById('btn-isolate').click();
+      if(action==='details') document.querySelector('aside').scrollIntoView({behavior:'smooth',block:'start'});
+      if(action==='explore') document.getElementById('btn-frame').click();
+    }));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('interface-hidden'))toggleInterface();});
 
     // Raycaster com filtro de arraste para não disparar seleção ao girar a câmera
     const raycaster = new THREE.Raycaster();
@@ -1129,6 +1364,7 @@
 
     // Controles de câmera e interface
     function setCameraView(x, y, z) {
+      saveHistory();
       camera.position.set(x, y, z);
       controls.target.set(0, 0.92, 0);
       controls.update();
@@ -1139,6 +1375,7 @@
     document.getElementById('btn-back').addEventListener('click', () => setCameraView(0, 0.96, -2.45));
 
     document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      saveHistory();
       const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
       dir.multiplyScalar(0.82);
       if (dir.length() >= controls.minDistance) {
@@ -1148,6 +1385,7 @@
     });
 
     document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      saveHistory();
       const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
       dir.multiplyScalar(1.22);
       if (dir.length() <= controls.maxDistance) {
@@ -1157,8 +1395,10 @@
     });
 
     isolateBtn.addEventListener('click', () => {
+      saveHistory();
       isolateMode = !isolateMode;
       isolateBtn.classList.toggle('active', isolateMode);
+      isolateBtn.setAttribute('aria-pressed', String(isolateMode));
       updateVisualHighlights();
     });
 
@@ -1168,10 +1408,12 @@
         const val = Number(bodyOpacityInput.value) / 100;
         mat.opacity = val;
         bodyOutlineGroup.visible = val > 0.01;
+        syncLayerDisplay();
       }
     });
 
     searchInput.addEventListener('input', renderList);
+    syncLayerDisplay(); syncHistoryButtons(); updateFocusCard();
 
     document.querySelectorAll('.filter-row button').forEach((btn) => {
       btn.addEventListener('click', () => {
