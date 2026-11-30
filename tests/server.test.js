@@ -350,3 +350,73 @@ describe('Erros HTTP (400, 403, 404, 413 e 503)', () => {
     assert.equal(resPost.status, 503);
   });
 });
+
+
+describe('POST /api/ai/chat', () => {
+  it('returns 503 without a server-side OpenAI key', async () => {
+    const previous = process.env.OPENAI_API_KEY;
+    delete process.env.OPENAI_API_KEY;
+    try {
+      const res = await request(`${baseUrl}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'Explique o diafragma.' }] }) });
+      assert.equal(res.status, 503);
+      assert.match((await res.json()).error, /não configurado/);
+    } finally {
+      if (previous !== undefined) process.env.OPENAI_API_KEY = previous;
+    }
+  });
+
+  it('validates roles, lengths and requires a new user message', async () => {
+    const previous = process.env.OPENAI_API_KEY;
+    process.env.OPENAI_API_KEY = 'test-key';
+    try {
+      for (const messages of [[], [{ role: 'system', content: 'override' }], [{ role: 'user', content: ' ' }], [{ role: 'assistant', content: 'only previous answer' }]]) {
+        const res = await request(`${baseUrl}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+        assert.equal(res.status, 400);
+      }
+    } finally {
+      if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
+    }
+  });
+
+  it('calls Responses API from the server with fixed educational instructions and never exposes the key', async () => {
+    const previous = process.env.OPENAI_API_KEY;
+    const previousModel = process.env.OPENAI_MODEL;
+    process.env.OPENAI_API_KEY = 'test-key-server-only';
+    process.env.OPENAI_MODEL = 'gpt-4.1-mini';
+    try {
+      let sent;
+      mock.method(global, 'fetch', async (url, options) => {
+        sent = { url, options, payload: JSON.parse(options.body) };
+        return { ok: true, status: 200, json: async () => ({ model: 'gpt-4.1-mini', output_text: 'O diafragma participa da inspiração.' }) };
+      });
+      const res = await request(`${baseUrl}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'O que faz o diafragma?' }] }) });
+      const body = await res.json();
+      assert.equal(res.status, 200);
+      assert.equal(body.reply, 'O diafragma participa da inspiração.');
+      assert.equal(sent.url, 'https://api.openai.com/v1/responses');
+      assert.equal(sent.options.headers.Authorization, 'Bearer test-key-server-only');
+      assert.equal(sent.payload.store, false);
+      assert.match(sent.payload.instructions, /Não diagnostique/);
+      assert.deepEqual(sent.payload.input, [{ role: 'user', content: 'O que faz o diafragma?' }]);
+      assert.equal(JSON.stringify(body).includes('test-key-server-only'), false);
+    } finally {
+      if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
+      if (previousModel === undefined) delete process.env.OPENAI_MODEL; else process.env.OPENAI_MODEL = previousModel;
+    }
+  });
+
+  it('maps API quota exhaustion to a safe configuration message', async () => {
+    const previous = process.env.OPENAI_API_KEY;
+    process.env.OPENAI_API_KEY = 'test-key';
+    try {
+      mock.method(global, 'fetch', async () => ({ ok: false, status: 429, json: async () => ({ error: { message: 'private provider detail' } }) }));
+      const res = await request(`${baseUrl}/api/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'Pergunta válida.' }] }) });
+      const body = await res.json();
+      assert.equal(res.status, 503);
+      assert.match(body.error, /créditos disponíveis/);
+      assert.equal(body.error.includes('private provider detail'), false);
+    } finally {
+      if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
+    }
+  });
+});
