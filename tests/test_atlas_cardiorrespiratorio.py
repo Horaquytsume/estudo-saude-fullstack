@@ -32,6 +32,13 @@ class AtlasCardiorrespiratorioTests(unittest.TestCase):
             self.assertIn(element_id, self.doc.ids)
         self.assertEqual(self.doc.scripts, [None], 'A página deve continuar sem bibliotecas externas obrigatórias.')
 
+    def test_visualizacao_3d_and_2d_cross_links(self):
+        animated = PAGE.with_name('atlas-animado-3d.html').read_text(encoding='utf-8')
+        for token in ('animToggle', 'animSlow', 'pulseRate', 'breathRate', 'animações ilustrativas', 'models/FMA7163.stl'):
+            self.assertIn(token, animated)
+        self.assertIn('./atlas-animado-3d.html', self.doc.links)
+        self.assertIn('./atlas-cardiorrespiratorio.html', animated)
+
     def test_interactions_and_scientific_scope_are_explicit(self):
         for text in ('Avançar passo', 'condução elétrica', 'zoom didático dos alvéolos', '4D” aqui significa desenho esquemático'):
             self.assertIn(text, self.html)
