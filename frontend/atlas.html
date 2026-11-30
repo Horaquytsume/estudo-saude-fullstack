@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>Atlas anatômico 3D — Estudo Saúde</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>Atlas anatômico 3D — Teste Rafa Protótipo</title><style>
 :root{color-scheme:dark;--bg:#050608;--surface:#17191d;--surface2:#22252b;--line:#343840;--text:#f5f6f8;--muted:#b3bac4;--accent:#d9dde3;--focus:#ffffff}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{overflow:hidden}button,input{font:inherit}button{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 13px;cursor:pointer;touch-action:manipulation}button:hover,button.on{border-color:var(--accent);background:#30343a;color:#fff}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}a{color:var(--text)}
 main{height:100vh;height:100dvh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#191a1d 0%,#090a0c 52%,#030405 100%)}
@@ -11,7 +11,7 @@ header{position:absolute;z-index:5;left:12px;right:12px;top:max(10px,env(safe-ar
 @media(max-height:620px){.dock{gap:4px;padding:7px}.dock-row>button{min-height:38px}.drawer{bottom:165px}}
 </style><link rel="stylesheet" href="./guide.css">
 </head><body><main class="atlas-app">
-<header><a class="back" href="./" aria-label="Voltar ao Estudo Saúde">‹</a><div class="brand"><h1>Atlas 3D</h1></div><span class="header-spacer"></span><button class="tool-btn" id="openList" type="button" aria-label="Abrir estruturas" aria-expanded="false" title="Estruturas">☷</button></header>
+<header><a class="back" href="./" aria-label="Voltar ao Teste Rafa Protótipo">‹</a><div class="brand"><h1>Atlas 3D</h1></div><span class="header-spacer"></span><button class="tool-btn" id="openList" type="button" aria-label="Abrir estruturas" aria-expanded="false" title="Estruturas">☷</button></header>
 <div class="selected-pill" id="selectedLabel"><span>Nenhuma estrutura selecionada</span><small>Toque em uma estrutura para explorar</small></div>
 <div class="side-tools" aria-label="Ferramentas do atlas"><button id="isolate" type="button" aria-label="Isolar estrutura selecionada" aria-pressed="false" title="Isolar selecionada">◉</button><button id="hideSelected" type="button" aria-label="Ocultar ou mostrar estrutura selecionada" title="Ocultar selecionada">◌</button><button id="showAll" type="button" aria-label="Mostrar todas as estruturas" title="Mostrar todas">⟳</button></div>
 <div id="stage"><div id="loading" role="status">Carregando o atlas 3D…</div></div>
