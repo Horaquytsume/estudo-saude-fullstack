@@ -107,6 +107,7 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-wi
 <p class="warn"><b>Para aprofundar:</b> Tortora (Princípios de Anatomia e Fisiologia), Netter (Atlas de Anatomia), Guyton e Hall (Fisiologia Médica), Potter e Perry (Fundamentos de Enfermagem), Brunner e Suddarth (Enfermagem Médico-Cirúrgica), Bulário da Anvisa e protocolos do Cofen. Este app é material de estudo e não substitui a bula oficial, a prescrição nem a orientação profissional.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="./speech.js"></script>
 <script>
 var flt="all",tab="home",sex="f",mode="o",selId=null,last=0,dirty=1,orgQuery="";
 var T=[["home","Menu"],["ana","Corpo"],["bones","Esqueletos"],["sims","Simulações"],["med","Remédios"],["sim","Procedimentos"],["ai","Assistente IA"]];
@@ -283,7 +284,9 @@ function pick(e){
 function sel(id){var now=Date.now(),dbl=selId==id&&now-last<500;selId=id;last=now;hi();info(dbl)}
 function info(d){
  var o=ALL.filter(function(x){return x.id==selId})[0];
- $("info").innerHTML=o?'<h3>'+o.n+'</h3>'+(d?'<p>'+o.d+'</p>':'<button class="btn" onclick="info(true)">Ver para que serve</button>'):'<p class="mut">Nenhum órgão selecionado.</p>'}
+ $("info").innerHTML=o?'<h3>'+o.n+'</h3>'+(d?'<p>'+o.d+'</p>':'<button class="btn" onclick="info(true)">Ver para que serve</button>'):'<p class="mut">Nenhum órgão selecionado.</p>';
+ if(o&&window.BodyPartSpeech)window.BodyPartSpeech.appendControls($("info"),o.n)
+}
 function setSex(s){sex=s;selId=null;$("bf").className="btn"+(s=="f"?" on":"");$("bm").className="btn"+(s=="m"?" on":"");if(R)build();else olist();info(false)}
 /* ---------- Remédios ---------- */
 function badges(m){return '<div style="margin:8px 0">'+(m.k?'<div class="bd ctl">🔒 '+KT[m.k]+'</div>':'')+'<div class="bd '+(m.s=="N"?"no":m.s=="V"?"vf":"yes")+'">'+(m.s=="N"?"✖ ":m.s=="V"?"❓ ":"✔ ")+SS[m.s]+'</div></div>'}

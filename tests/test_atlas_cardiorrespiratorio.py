@@ -30,7 +30,7 @@ class AtlasCardiorrespiratorioTests(unittest.TestCase):
         self.assertEqual(len(self.doc.ids), len(set(self.doc.ids)))
         for element_id in ('heartCanvas', 'lungsCanvas', 'tab-heart', 'tab-lungs', 'view-heart', 'view-lungs'):
             self.assertIn(element_id, self.doc.ids)
-        self.assertEqual(self.doc.scripts, [None], 'A página deve continuar sem bibliotecas externas obrigatórias.')
+        self.assertEqual(self.doc.scripts, ['./speech.js', None], 'A página usa apenas o helper local de voz e nenhum CDN obrigatório.')
 
     def test_visualizacao_3d_and_2d_cross_links(self):
         animated = PAGE.with_name('atlas-animado-3d.html').read_text(encoding='utf-8')

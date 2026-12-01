@@ -524,6 +524,7 @@
     O visualizador interativo principal usa grupos esquemáticos feitos com primitivas 3D, não malhas anatômicas de ossos individuais. Há uma visualização detalhada opcional com uma única malha GLB do NIH 3D; ela não permite selecionar cada osso. Não use para diagnóstico, planejamento ou decisão clínica.
 </footer>
 
+<script src="./speech.js"></script>
 <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1179,6 +1180,7 @@
         <p class="detail-text"><strong>Função:</strong> ${bone.functionText}</p>
         <p class="detail-text"><strong>Nota:</strong> Contagem geral para estudo; a cena é esquemática e não valida características clínicas.</p>
       `;
+      if (window.BodyPartSpeech) window.BodyPartSpeech.appendControls(detailCard, bone.name);
     }
 
     function renderList() {
