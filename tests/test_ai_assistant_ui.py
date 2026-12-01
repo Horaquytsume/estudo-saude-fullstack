@@ -23,4 +23,4 @@ class AiUiTests(unittest.TestCase):
         self.assertIn('https://horaquytsume.github.io',env)
     def test_cache_bumped(self):
         sw=(ROOT/'frontend/sw.js').read_text(encoding='utf-8')
-        self.assertIn('estudo-saude-pwa-v14',sw)
+        self.assertIn('estudo-saude-pwa-v15',sw)
