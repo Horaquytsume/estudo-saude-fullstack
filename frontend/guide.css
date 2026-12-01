@@ -20,3 +20,12 @@ body{background-image:linear-gradient(rgba(8,9,11,.88),rgba(8,9,11,.92)),url("./
 #study-guide-close{position:absolute;top:9px;right:9px;min-width:36px;min-height:36px;border:1px solid #626872;border-radius:9px;background:#202328;color:#f4f5f7;font:inherit;font-size:1.15rem;cursor:pointer}
 @media(max-width:520px){#study-guide-panel{max-height:min(40dvh,300px)}#study-guide-toggle{min-height:46px;padding:5px 10px}#study-guide-toggle svg{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.menu-tile,.atlas-hub-card,.explore-header,.btn,nav button,.opt,#study-guide-toggle{transition:none!important;transform:none!important;scroll-behavior:auto!important} .menu-tile:hover,.atlas-hub-card:hover,.explore-header:hover,.btn:hover,nav button:hover,.opt:hover,#study-guide-toggle:hover{transform:none!important}}
+
+/* Clear, theme-aware outlines across the app without affecting canvas/SVG graphics. */
+button{border:1px solid var(--bd,var(--line,#4a5058));touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--ac,var(--accent,var(--focus,#b8bec7)))}
+button:focus-visible{outline:3px solid var(--focus,var(--ac,var(--accent,#fff)));outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.62}
+button.chip{border:1px solid var(--bd,var(--line,#4a5058))}
+.side-tools button{border:1px solid #41454c}
+.med-quiz h2{margin:0 0 5px;font-size:1.08rem}.med-quiz-progress{margin:8px 0;color:var(--mut,var(--muted,#b4b8bf));font-size:.85rem;font-weight:650}.med-quiz-options{display:grid;gap:8px}.med-quiz-option{width:100%;text-align:left}.quiz-correct,.quiz-review{padding:10px 12px;border-radius:9px;background:var(--ac2,var(--surface2,#22252b));border-left:3px solid var(--ok,#aeb6c0);font-size:.92rem}.quiz-review{border-left-color:#d19a00}.med-quiz-next,.med-quiz-restart{margin-top:6px}.med-sources{margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,var(--line,#4a5058))}.med-sources .lnk{font-size:.82rem}
