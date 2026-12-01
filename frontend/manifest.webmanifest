@@ -1,7 +1,7 @@
 {
-  "name": "Teste Rafa Protótipo",
-  "short_name": "Teste Rafa",
-  "description": "Protótipo educacional interativo de anatomia, medicamentos e simulações.",
+  "name": "JWB Learning Body",
+  "short_name": "JWB Learning",
+  "description": "JWB Learning Body: material educativo interativo de anatomia, medicamentos e simulações.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -16,13 +16,13 @@
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

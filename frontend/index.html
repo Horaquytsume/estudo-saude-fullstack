@@ -9,9 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Teste Rafa Protótipo">
-<meta name="description" content="Material interativo de estudo de anatomia, medicamentos e procedimentos de enfermagem.">
-<title>Teste Rafa Protótipo</title>
+<meta name="apple-mobile-web-app-title" content="JWB Learning Body">
+<meta name="description" content="JWB Learning Body: material interativo de estudo de anatomia, medicamentos e procedimentos de enfermagem.">
+<title>JWB Learning Body</title>
 <style>
  :root{--bg:#08090b;--card:#15171a;--tx:#f4f5f7;--mut:#b4b8bf;--ac:#d9dde3;--ac2:#202328;--bd:#3a3e45;--ok:#d9dde3;--er:#ff8585;--active-bg:#e2e4e8;--active-tx:#101114;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 :root[data-theme="light"]{--bg:#f1f2f4;--card:#fff;--tx:#191b1f;--mut:#555b64;--ac:#30343a;--ac2:#e7e9ec;--bd:#c8ccd2;--ok:#30343a;--er:#b42323;--active-bg:#30343a;--active-tx:#fff;color-scheme:light}
@@ -38,7 +38,7 @@ h3{margin:12px 0 4px;font-size:15px;color:var(--ac)}
 .warn{font-size:13px;color:var(--mut);margin-top:8px}
 .hide{display:none}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
-.topbar h1{margin:0}.theme-btn{flex:0 0 auto;padding:8px 11px;font-size:14px}
+.topbar h1{margin:0;min-width:0;line-height:0}.brand-logo{display:block;width:min(240px,100%);height:auto;max-height:86px;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:12px;padding:6px 10px}.theme-btn{flex:0 0 auto;padding:8px 11px;font-size:14px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .card{overflow-wrap:anywhere}.med-empty{padding:14px;border:1px dashed var(--bd);border-radius:10px;color:var(--mut)}
 #lb line{stroke:var(--mut)}#lb circle{fill:var(--ac)}#lb text{fill:var(--tx)}#lb text.on{fill:var(--ac)}
@@ -67,7 +67,7 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-wi
 </head>
 <body>
 <main>
-<header class="topbar"><h1>🩺 Teste Rafa Protótipo</h1><button class="btn theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 Tema</button></header>
+<header class="topbar"><h1><img class="brand-logo" src="./brand/jwb-learning-body-logo.jpg" alt="JWB Learning Body"></h1><button class="btn theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 Tema</button></header>
 <nav id="nav" aria-label="Módulos do estudo"></nav>
 <p class="warn safety"><b>Material educacional.</b> Não substitui avaliação, prescrição, bula oficial nem protocolos institucionais. Não use para tomar decisões de tratamento ou administrar medicamentos.</p>
 <section id="explore" aria-label="Menu de estudo">
