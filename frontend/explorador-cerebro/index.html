@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorador do Cérebro 3D + 4D</title>
+<meta name="description" content="Explorador interativo do cérebro: modelo 3D anatômico, linha do tempo 4D (batimento, fluxo sanguíneo e atividade neural) e análise por região.">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><div><h1>Explorador do cérebro 3D + 4D</h1>
+<p>Gire o modelo, escolha uma estrutura e acompanhe o tempo: batimento, fluxo e atividade.</p></div>
+<span class="tag">3D anatômico • 4D = 3D + tempo • uso educacional</span></header>
+<main class="wrap">
+<div>
+<section class="card" aria-labelledby="t3d">
+<h2 id="t3d">Modelo anatômico 3D</h2>
+<p class="sub">Arraste para girar, pince para ampliar. O modelo gira sozinho até você tocar nele.</p>
+<div class="stage"><iframe id="sk" title="Modelo 3D do cérebro com vasos sanguíneos" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
+<div class="bar">
+<button id="camReset" type="button" disabled>Reiniciar câmera</button>
+<button id="layersBtn" type="button" disabled aria-expanded="false">Camadas do modelo</button>
+<button id="showAll" type="button" disabled>Mostrar tudo</button>
+<a href="https://sketchfab.com/3d-models/human-brain-vasculature-with-internal-structures-c322935b52674bc2b35a0a1ce0d925f7" target="_blank" rel="noopener">Abrir em tela separada</a>
+</div>
+<div class="status" id="skStatus" role="status">Carregando o modelo 3D…</div>
+<div class="layers" id="layers" aria-label="Camadas do modelo"></div>
+</section>
+
+<section class="card sim" aria-labelledby="t4d">
+<h2 id="t4d">Linha do tempo 4D (esquema didático)</h2>
+<p class="sub">Esquema lateral simplificado. Mostra o tempo: pulso cardíaco, sangue arterial (vermelho), retorno venoso (azul) e regiões ativas em cada tarefa.</p>
+<div class="canv"><canvas id="brain4d" role="img" aria-label="Esquema do cérebro com fluxo de sangue e atividade por região"></canvas><canvas id="ecg" role="img" aria-label="Traçado do batimento cardíaco"></canvas></div>
+<div class="time"><input id="timeSlider" type="range" min="0" max="8" step="0.01" value="0" aria-label="Cursor de tempo"></div>
+<div class="ctl">
+<button id="play" type="button" aria-pressed="true">Pausar</button>
+<label>Tarefa <select id="scenario"></select></label>
+<label>Velocidade <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+<label>Batimentos <input id="bpm" type="range" min="50" max="140" step="1" value="72"> <span id="bpmV">72</span> bpm</label>
+</div>
+<div class="read"><span>Tempo: <b id="tV">0,0 s</b></span><span>Fase do batimento: <b id="phV">—</b></span><span>Região mais ativa: <b id="actV">—</b></span></div>
+<div class="legend"><span><i style="background:#d6343c"></i>Artérias</span><span><i style="background:#2f6fc4"></i>Veias</span><span><i style="background:#ffc857"></i>Atividade neural</span></div>
+</section>
+</div>
+
+<aside class="card" aria-labelledby="tp">
+<h2 id="tp">Estruturas principais</h2>
+<p>Toque em uma estrutura para ler a análise e vê-la destacada no esquema 4D.</p>
+<div class="parts" id="buttons"></div>
+<div class="info" id="info" aria-live="polite"><h3>Explore o encéfalo</h3><p>Escolha uma estrutura para ver função, irrigação sanguínea e o que acontece quando ela é lesada.</p></div>
+<p class="note">Modelo 3D: Center for BioMedical Visualization, St. George’s University, via Sketchfab (requer internet). O esquema 4D é simplificado e não representa dados reais de um paciente. Conteúdo educacional, não substitui avaliação médica.</p>
+<p class="note">Referência: <a href="https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain" target="_blank" rel="noopener">Johns Hopkins Medicine</a>.</p>
+</aside>
+</main>
+<script src="js/data.js"></script>
+<script src="js/viewer3d.js"></script>
+<script src="js/sim4d.js"></script>
+</body></html>
