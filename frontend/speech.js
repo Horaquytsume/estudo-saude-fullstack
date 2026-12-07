@@ -131,3 +131,17 @@
     appendControls: appendControls
   };
 })(window);
+
+// Adiciona o explorador cerebral ao menu de simulações, quando ele existir.
+(function () {
+  var grid = document.querySelector('[data-group="sims"] .menu-grid');
+  if (!grid || grid.querySelector('a[href="./explorador-cerebro/index.html"]')) return;
+  var tile = document.createElement('a');
+  tile.className = 'menu-tile';
+  tile.href = './explorador-cerebro/index.html';
+  var icon = document.createElement('span'); icon.className = 'menu-icon'; icon.textContent = '🧠';
+  var title = document.createElement('strong'); title.textContent = 'Explorador do cérebro 3D + 4D';
+  var description = document.createElement('small'); description.textContent = 'Explore estruturas, fluxo sanguíneo e atividade em um esquema didático.';
+  var action = document.createElement('span'); action.className = 'menu-open'; action.textContent = 'Abrir explorador →';
+  tile.append(icon, title, description, action); grid.appendChild(tile);
+})();
