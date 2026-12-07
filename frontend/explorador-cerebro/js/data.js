@@ -1,0 +1,48 @@
+/* Dados educacionais e geometria do esquema lateral (viewBox 900x610) */
+window.REGIONS={
+frontal:{name:'Lobo frontal',color:'#d98a6a',
+ fn:'Planejamento, tomada de decisões, atenção, controle dos movimentos voluntários (córtex motor) e produção da fala (área de Broca).',
+ blood:'Artérias cerebrais anterior e média.',
+ lesion:'Alterações de personalidade e julgamento, fraqueza do lado oposto do corpo, dificuldade para falar.',
+ path:'M493 111 C552 128 597 145 631 175 C672 209 695 251 690 291 C688 313 678 327 660 337 C636 351 606 345 579 345 L536 340 L499 322 L477 288 L478 259 L485 210 L507 159Z',
+ c:[585,240],label:[700,140]},
+parietal:{name:'Lobo parietal',color:'#d09a78',
+ fn:'Integra tato, dor, temperatura e posição do corpo (córtex somatossensorial) e a percepção espacial.',
+ blood:'Artérias cerebrais média e posterior.',
+ lesion:'Perda de sensibilidade, negligência espacial, dificuldade de orientar-se e de ler mapas.',
+ path:'M247 110 C290 93 341 86 390 89 C430 91 464 99 493 111 L507 159 L485 210 L478 259 L442 305 L380 320 L335 291 L285 298 L269 231 L286 154Z',
+ c:[390,200],label:[300,50]},
+temporal:{name:'Lobo temporal',color:'#c98f78',
+ fn:'Audição, compreensão da linguagem (área de Wernicke), reconhecimento de rostos e formação de memórias (hipocampo).',
+ blood:'Artérias cerebrais média e posterior.',
+ lesion:'Dificuldade de compreender a fala, problemas de memória, alterações auditivas.',
+ path:'M246 390 L271 354 L285 298 L335 291 L380 320 L442 305 L477 288 L499 322 L536 340 L579 345 C567 376 555 390 538 402 C519 416 494 423 465 423 C433 422 419 410 395 398 C362 382 327 394 298 405 C278 411 257 405 246 390Z',
+ c:[420,368],label:[590,478]},
+occipital:{name:'Lobo occipital',color:'#c58379',
+ fn:'Processamento da informação visual: formas, cores, movimento e profundidade (córtex visual primário).',
+ blood:'Artéria cerebral posterior.',
+ lesion:'Perda de parte do campo visual, dificuldade de reconhecer objetos e cores.',
+ path:'M126 264 C127 224 142 179 170 150 C188 132 214 118 247 110 L286 154 L269 231 L285 298 L271 354 L246 390 C213 389 183 377 163 357 C141 337 128 301 126 264Z',
+ c:[190,255],label:[18,160]},
+cerebelo:{name:'Cerebelo',color:'#b47f75',
+ fn:'Coordenação motora fina, equilíbrio, postura e aprendizado de movimentos.',
+ blood:'Artérias cerebelares (superior, anterior inferior e posterior inferior).',
+ lesion:'Falta de coordenação (ataxia), tremor ao realizar movimentos, desequilíbrio e marcha instável.',
+ path:'M266 405 C291 379 339 374 390 384 C432 392 454 411 452 440 C450 464 429 482 395 490 C359 500 311 487 282 468 C257 453 252 427 266 405Z',
+ c:[355,440],label:[100,525]},
+tronco:{name:'Tronco encefálico',color:'#a97d70',
+ fn:'Liga o encéfalo à medula espinal; controla respiração, frequência cardíaca, pressão arterial, vigília e a origem da maioria dos nervos cranianos.',
+ blood:'Artérias vertebrais e basilar.',
+ lesion:'Alteração do nível de consciência, da respiração e do batimento; lesões graves são potencialmente fatais.',
+ path:'M495 383 C515 384 537 395 545 415 C550 430 540 442 528 446 L520 498 C517 514 510 527 501 532 L481 526 L487 467 C476 455 477 439 487 427 L476 402 Z',
+ c:[503,470],label:[612,545]}
+};
+/* Cenários: atividade por região (0 a 1) ao longo de 8 s */
+window.SCENARIOS={
+ repouso:{name:'Repouso',desc:'Atividade basal baixa e difusa.',act:{frontal:.15,parietal:.15,temporal:.15,occipital:.12,cerebelo:.12,tronco:.3}},
+ visao:{name:'Ver uma imagem',desc:'O estímulo chega ao occipital; depois parietal e temporal reconhecem localização e objeto.',seq:['occipital','parietal','temporal','frontal']},
+ fala:{name:'Ouvir e responder',desc:'Temporal compreende, frontal planeja a resposta e produz a fala.',seq:['temporal','frontal','cerebelo']},
+ movimento:{name:'Mover a mão',desc:'Frontal (motor) inicia, cerebelo ajusta e parietal confere a sensação.',seq:['frontal','cerebelo','parietal']},
+ tato:{name:'Tocar um objeto',desc:'Parietal recebe o tato; frontal decide a reação.',seq:['parietal','frontal','cerebelo']},
+ equilibrio:{name:'Manter o equilíbrio',desc:'Cerebelo e tronco trabalham juntos; parietal informa a posição do corpo.',seq:['cerebelo','tronco','parietal']}
+};
