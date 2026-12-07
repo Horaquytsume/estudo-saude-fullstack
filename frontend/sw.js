@@ -1,5 +1,5 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v15';
+const CACHE_NAME = 'estudo-saude-pwa-v16';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
