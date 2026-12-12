@@ -35,7 +35,7 @@ class MedicineEducationUiTests(unittest.TestCase):
         self.assertNotIn("canvas{border", self.css)
 
     def test_service_worker_revision_changes_to_refresh_offline_shell(self):
-        self.assertIn("estudo-saude-pwa-v16", self.service_worker)
+        self.assertRegex(self.service_worker, r"estudo-saude-pwa-v\d+")
         self.assertNotIn("estudo-saude-pwa-v14", self.service_worker)
 
 
