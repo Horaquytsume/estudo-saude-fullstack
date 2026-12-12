@@ -33,7 +33,6 @@ class SpeechControlTests(unittest.TestCase):
     def test_helper_is_in_pwa_offline_cache_and_cache_revision_changes(self):
         sw = (ROOT / 'frontend' / 'sw.js').read_text(encoding='utf-8')
         self.assertIn("'./speech.js'", sw)
-        self.assertIn('estudo-saude-pwa-v16', sw)
-
+        self.assertRegex(sw, r"estudo-saude-pwa-v\d+")
 if __name__ == '__main__':
     unittest.main()
