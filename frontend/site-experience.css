@@ -1,0 +1,37 @@
+/* JWB Learning Body — linguagem visual compartilhada dos módulos */
+:root{--jwb-bg:#081625;--jwb-panel:#102338;--jwb-panel2:#173247;--jwb-line:#2b5065;--jwb-text:#eef7fb;--jwb-muted:#adc2cf;--jwb-mint:#5bd6c9}
+body.jwb-experience{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(30,106,119,.24),transparent 55%),linear-gradient(150deg,#081625,#0b1c2d 70%,#07121e);color:var(--jwb-text);color-scheme:dark}
+body.jwb-experience a{color:#79e0d6}
+body.jwb-experience :is(button,input,select,textarea){font:inherit}
+body.jwb-experience :is(button,input,select,textarea){border-radius:11px}
+body.jwb-experience button{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+body.jwb-experience button:focus-visible,body.jwb-experience a:focus-visible,body.jwb-experience input:focus-visible{outline:2px solid var(--jwb-mint);outline-offset:3px}
+body.jwb-experience .wrap{width:min(100% - 32px,1260px);max-width:1260px;margin:0 auto}
+body.jwb-experience :is(.top,.app-header,.header,.page-header){padding:14px 0 18px;border-bottom:1px solid rgba(91,214,201,.18);margin-bottom:18px}
+body.jwb-experience :is(.top h1,.app-header h1,.header h1,.page-header h1){color:#f2fbff;letter-spacing:-.025em}
+body.jwb-experience :is(.panel,.card,.controlbox,.side,.drawer,.info-panel){border-color:var(--jwb-line);border-radius:17px;background:linear-gradient(155deg,rgba(19,47,68,.97),rgba(12,31,48,.98));box-shadow:0 14px 34px rgba(0,0,0,.16)}
+body.jwb-experience :is(.back,.tab,.control,.system-btn,.btn){border:1px solid var(--jwb-line);border-radius:12px;background:#102a40;color:var(--jwb-text)}
+body.jwb-experience :is(.tab[aria-selected=true],.control.primary,.system-btn[aria-pressed=true],.btn.primary){border-color:#178b8b;background:#0c777c;color:#fff}
+body.jwb-experience :is(.tab:hover,.control:hover,.system-btn:hover,.btn:hover){border-color:var(--jwb-mint)}
+body.jwb-experience :is(input,select,textarea){max-width:100%;border:1px solid #315369;background:#0b1a29;color:var(--jwb-text);padding:10px 12px}
+body.jwb-experience :is(.muted,.detail,.citation,.footer,.intro,.notice){color:var(--jwb-muted)}
+body.jwb-experience :is(canvas,.stage,canvas#cv){border:1px solid rgba(91,214,201,.2);border-radius:15px}
+body.jwb-experience :is(.badge,.tag,.eyebrow){letter-spacing:.08em}
+body.jwb-experience .status,.jwb-experience .live{color:#8ce6d8}
+body.jwb-experience .notice{border-left:3px solid #e4bd67;border-radius:10px;padding:12px 14px;background:rgba(112,82,29,.2)}
+body.jwb-experience details{border:1px solid rgba(91,214,201,.2);border-radius:12px;padding:10px 13px;background:rgba(8,25,39,.55)}
+body.jwb-experience summary{cursor:pointer;color:#dff5f4;font-weight:700}
+body.jwb-experience .drawer{backdrop-filter:blur(16px)}
+body.jwb-organs .atlas-info,body.jwb-organs .details,body.jwb-skeleton .details{border:1px solid rgba(91,214,201,.22);border-radius:13px;background:rgba(8,27,42,.72);padding:12px;color:var(--jwb-muted)}
+body.jwb-organs .atlas-info summary{color:#e1f8f5}
+body.jwb-skeleton :is(.bone-list,.structure-list,.legend){border-color:var(--jwb-line)}
+body.jwb-cardio .wrap{padding-bottom:40px}
+body.jwb-cardio .top{display:flex;align-items:center;gap:16px}
+body.jwb-cardio .top h1{font-size:clamp(1.5rem,3vw,2.25rem)}
+body.jwb-cardio .panel{padding:clamp(14px,2vw,22px)}
+body.jwb-brain{background:radial-gradient(ellipse at 50% -20%,rgba(32,106,119,.25),transparent 58%),#081625}
+body.jwb-brain header{margin:0 auto 18px;padding:22px 18px;border-bottom:1px solid rgba(91,214,201,.2);background:linear-gradient(120deg,rgba(12,31,48,.98),rgba(13,48,61,.94));}
+body.jwb-brain header h1{color:#f2fbff}
+body.jwb-brain header p{color:#c5d6df}
+@media(max-width:760px){body.jwb-experience .wrap{width:calc(100% - 24px)}body.jwb-experience :is(.layout,.grid,.content){grid-template-columns:1fr!important}body.jwb-experience .stage{min-height:320px}}
+@media(prefers-reduced-motion:reduce){body.jwb-experience *,body.jwb-experience *::before,body.jwb-experience *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
