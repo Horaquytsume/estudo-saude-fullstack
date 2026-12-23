@@ -800,28 +800,38 @@
 
     // Constrói segmento ósseo tubular entre dois pontos 3D com epífises
     function makeLongBone(p1, p2, rTop, rBot, mat) {
-      const g = new THREE.Group();
+      const group = new THREE.Group();
       const start = new THREE.Vector3(...p1);
       const end = new THREE.Vector3(...p2);
-      const dir = new THREE.Vector3().subVectors(end, start);
-      const len = dir.length();
+      const direction = new THREE.Vector3().subVectors(end, start);
+      const length = direction.length();
+      const shaftRadius = Math.min(rTop, rBot) * 0.62;
+      const profile = [
+        new THREE.Vector2(0, -length * 0.5),
+        new THREE.Vector2(rTop * 0.66, -length * 0.48),
+        new THREE.Vector2(rTop * 0.92, -length * 0.39),
+        new THREE.Vector2(rTop * 0.77, -length * 0.29),
+        new THREE.Vector2(shaftRadius, -length * 0.12),
+        new THREE.Vector2(shaftRadius * 0.96, length * 0.12),
+        new THREE.Vector2(rBot * 0.76, length * 0.29),
+        new THREE.Vector2(rBot * 0.94, length * 0.40),
+        new THREE.Vector2(rBot * 0.66, length * 0.48),
+        new THREE.Vector2(0, length * 0.5)
+      ];
+      group.position.copy(start).add(end).multiplyScalar(0.5);
+      group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.clone().normalize());
+      const shaft = new THREE.Mesh(new THREE.LatheGeometry(profile, 28), mat);
+      group.add(shaft);
 
-      const shaft = new THREE.Mesh(
-        new THREE.CylinderGeometry(rTop * 0.72, rBot * 0.72, len, 14),
-        mat
-      );
-      shaft.position.copy(start).add(end).multiplyScalar(0.5);
-      shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-      g.add(shaft);
-
-      const head1 = new THREE.Mesh(new THREE.SphereGeometry(rTop, 14, 12), mat);
-      head1.position.copy(start);
-      g.add(head1);
-
-      const head2 = new THREE.Mesh(new THREE.SphereGeometry(rBot, 14, 12), mat);
-      head2.position.copy(end);
-      g.add(head2);
-      return g;
+      const capGeometry = new THREE.SphereGeometry(1, 22, 16);
+      const proximal = new THREE.Mesh(capGeometry, mat);
+      proximal.scale.set(rTop * 0.84, rTop * 0.56, rTop * 0.84);
+      proximal.position.set(0, -length * 0.5, 0);
+      const distal = new THREE.Mesh(capGeometry, mat);
+      distal.scale.set(rBot * 0.84, rBot * 0.56, rBot * 0.84);
+      distal.position.set(0, length * 0.5, 0);
+      group.add(proximal, distal);
+      return group;
     }
 
     function buildBodyOutline() {
@@ -888,13 +898,21 @@
           const y = 1.02 + t * 0.54;
           const z = -0.055 + Math.sin(t * Math.PI * 2) * 0.016;
           const radius = 0.025 - t * 0.009;
-          const v = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, 0.017, 12), mat);
+          const v = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.98, radius * 1.08, 0.019, 20), mat);
           v.position.set(0, y, z);
+          v.scale.z = 0.82;
           g.add(v);
 
-          const spinous = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.012, 0.026), mat);
-          spinous.position.set(0, y - 0.003, z - radius - 0.01);
+          const spinous = new THREE.Mesh(new THREE.CapsuleGeometry(0.0045, 0.024, 4, 10), mat);
+          spinous.rotation.x = -Math.PI / 2;
+          spinous.position.set(0, y - 0.003, z - radius - 0.016);
           g.add(spinous);
+          [-1, 1].forEach((side) => {
+            const transverse = new THREE.Mesh(new THREE.CapsuleGeometry(0.004, 0.018, 3, 9), mat);
+            transverse.rotation.z = Math.PI / 2;
+            transverse.position.set(side * (radius + 0.014), y, z);
+            g.add(transverse);
+          });
         }
 
         const sacrum = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.11, 6), mat);
@@ -1025,21 +1043,35 @@
         registerBoneGroup('ulna', g);
       }
 
-      // 10. Ossos da Mão
+      // 10. Ossos da Mão: carpo em pequenos volumes e dedos em segmentos.
       {
         const g = new THREE.Group();
         const mat = createBoneMaterial();
         [-1, 1].forEach((side) => {
-          const carpus = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.028, 0.018), mat);
-          carpus.position.set(side * 0.23, 0.835, 0.006);
-          g.add(carpus);
-
+          const wristX = side * 0.23;
+          const carpalOffsets = [[-0.012, 0.006], [0, 0.009], [0.012, 0.006], [-0.009, -0.008], [0.006, -0.009]];
+          carpalOffsets.forEach((offset) => {
+            const carpal = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), mat);
+            carpal.scale.set(0.0065, 0.008, 0.008);
+            carpal.position.set(wristX + offset[0] * side, 0.835, offset[1]);
+            g.add(carpal);
+          });
+          const spreads = [-0.022, -0.011, 0, 0.011, 0.022];
+          const lengths = [0.064, 0.078, 0.086, 0.079, 0.067];
           for (let f = 0; f < 5; f++) {
-            const offset = (f - 2) * 0.0105 * side;
-            const len = f === 0 ? 0.065 : f === 2 ? 0.105 : 0.092;
-            const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0032, len, 8), mat);
-            finger.position.set(side * 0.23 + offset, 0.818 - len / 2, 0.008);
-            g.add(finger);
+            const x0 = wristX + spreads[f] * 0.35 * side;
+            const x1 = wristX + spreads[f] * side;
+            const y0 = 0.817;
+            const y1 = y0 - lengths[f] * 0.52;
+            g.add(makeLongBone([x0, y0, 0.012], [x1, y1, 0.016], 0.0048, 0.0042, mat));
+            const segments = f === 0 ? 2 : 3;
+            let a = [x1, y1, 0.016];
+            for (let part = 0; part < segments; part++) {
+              const segmentLength = lengths[f] * (part === segments - 1 ? 0.20 : 0.25);
+              const b = [a[0] + spreads[f] * 0.13 * side, a[1] - segmentLength, a[2] + 0.001];
+              g.add(makeLongBone(a, b, 0.0036, 0.0032, mat));
+              a = b;
+            }
           }
         });
         registerBoneGroup('maos', g);
@@ -1115,18 +1147,33 @@
         registerBoneGroup('fibula', g);
       }
 
-      // 16. Ossos do Pé
+      // 16. Ossos do Pé: tarso segmentado, metatarsos e falanges simplificadas.
       {
         const g = new THREE.Group();
         const mat = createBoneMaterial();
         [-1, 1].forEach((side) => {
-          const tarsus = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.042, 0.085), mat);
-          tarsus.position.set(side * 0.095, 0.038, 0.015);
-          g.add(tarsus);
-
-          const forefoot = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.024, 0.11), mat);
-          forefoot.position.set(side * 0.096, 0.022, 0.10);
-          g.add(forefoot);
+          const ankleX = side * 0.095;
+          const tarsalPositions = [[-0.014, -0.018], [0.009, -0.025], [-0.004, 0.004], [0.018, 0.012], [-0.019, 0.018], [0.004, 0.035], [0.022, 0.039]];
+          tarsalPositions.forEach((point, index) => {
+            const tarsal = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), mat);
+            tarsal.scale.set(0.010 + (index % 2) * 0.002, 0.009, 0.014);
+            tarsal.position.set(ankleX + point[0], 0.04, point[1]);
+            g.add(tarsal);
+          });
+          const spreads = [-0.026, -0.014, 0, 0.014, 0.026];
+          const lengths = [0.073, 0.095, 0.105, 0.096, 0.079];
+          for (let toe = 0; toe < 5; toe++) {
+            const x = ankleX + spreads[toe];
+            const base = [x * 0.86 + ankleX * 0.14, 0.03, 0.035];
+            const head = [x, 0.026, 0.035 + lengths[toe]];
+            g.add(makeLongBone(base, head, 0.0065, 0.005, mat));
+            const middle = [x + spreads[toe] * 0.08, 0.022, head[2] + (toe === 0 ? 0.015 : 0.019)];
+            g.add(makeLongBone(head, middle, 0.0043, 0.0038, mat));
+            if (toe !== 0) {
+              const tip = [middle[0] + spreads[toe] * 0.05, 0.019, middle[2] + 0.014];
+              g.add(makeLongBone(middle, tip, 0.0036, 0.003, mat));
+            }
+          }
         });
         registerBoneGroup('pes', g);
       }
