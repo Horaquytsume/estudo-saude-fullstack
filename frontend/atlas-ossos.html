@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Teste Rafa Protótipo — Atlas Ósseo Esquemático 3D</title>
+<title>Atlas ósseo esquemático 3D | JWB Learning Body</title>
 <style>
     :root {
       --bg: #08090b;
@@ -430,8 +430,9 @@
   });
 </script>
 <link rel="stylesheet" href="./guide.css">
+<link rel="stylesheet" href="./site-experience.css">
 </head>
-<body>
+<body class="jwb-experience jwb-skeleton">
 <header class="app-header">
     <div class="header-left">
       <a class="icon-button" href="./index.html" aria-label="Voltar ao Teste Rafa Protótipo" title="Voltar">←</a>
@@ -775,10 +776,14 @@
     let activeFilter = 'all';
 
     function createBoneMaterial() {
-      return new THREE.MeshStandardMaterial({
-        color: 0xe9e2d0,
-        roughness: 0.48,
-        metalness: 0.04,
+      return new THREE.MeshPhysicalMaterial({
+        color: 0xeee5d2,
+        roughness: 0.58,
+        metalness: 0,
+        clearcoat: 0.12,
+        clearcoatRoughness: 0.78,
+        emissive: 0x17130e,
+        emissiveIntensity: 0.08,
       });
     }
 
