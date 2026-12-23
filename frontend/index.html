@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#0b1422">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,14 +64,23 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{min-wi
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 <link rel="stylesheet" href="./guide.css">
+<link rel="stylesheet" href="./professional.css">
+<link rel="stylesheet" href="./site-experience.css">
 </head>
-<body>
+<body class="jwb-experience jwb-home">
 <main>
-<header class="topbar"><h1><img class="brand-logo" src="./brand/jwb-learning-body-logo.jpg" alt="JWB Learning Body"></h1><button class="btn theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 Tema</button></header>
+<header class="topbar"><div class="brand-wrap"><h1><img class="brand-logo" src="./brand/jwb-learning-body-logo.jpg" alt="JWB Learning Body"></h1><div class="brand-copy"><span>PLATAFORMA EDUCACIONAL</span><strong>Anatomia · Fisiologia · Enfermagem</strong></div></div><button class="btn theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">🌙 Tema</button></header>
 <nav id="nav" aria-label="Módulos do estudo"></nav>
 <p class="warn safety"><b>Material educacional.</b> Não substitui avaliação, prescrição, bula oficial nem protocolos institucionais. Não use para tomar decisões de tratamento ou administrar medicamentos.</p>
 <section id="explore" aria-label="Menu de estudo">
  <div class="explore-header"><h2>O que você quer explorar?</h2><p>Escolha uma opção para abrir e interagir. Cada visualização é um módulo separado.</p></div>
+ <section class="module-search-panel" aria-label="Busca de módulos">
+  <label for="module-search">Encontre um conteúdo</label>
+  <div class="module-search-row"><input id="module-search" type="search" placeholder="Ex.: coração, fêmur, respiração, medicamentos…" autocomplete="off"><button id="clear-module-search" type="button" hidden>Limpar</button></div>
+  <p id="module-search-status" aria-live="polite">Use Ctrl + K ou / para localizar um módulo.</p>
+ </section>
+ <section class="recent-modules" id="recent-modules" aria-label="Módulos acessados recentemente" hidden><h2>Acessados recentemente</h2><div class="recent-grid" id="recent-grid"></div></section>
+ <p class="module-empty" id="module-empty" role="status">Nenhum módulo corresponde à busca. Tente outro termo.</p>
  <section class="menu-group" data-group="organs"><h2>🫀 Corpo e órgãos</h2><p>Modelos de referência com seleção de estruturas.</p><div class="menu-grid">
  <a class="menu-tile" href="#corpo" id="open-body"><span class="menu-icon">🧍</span><strong>Corpo interativo</strong><small>Visualização esquemática com órgãos e esqueleto.</small><span class="menu-open">Explorar →</span></a>
  <a class="menu-tile" href="./atlas.html"><span class="menu-icon">🫀</span><strong>Atlas de órgãos 3D</strong><small>11 malhas de seis tipos de órgão; toque para ver detalhes.</small><span class="menu-open">Abrir atlas →</span></a></div></section>
@@ -372,5 +381,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 </script>
 <script src="./guide.js" defer></script>
+<script src="./site-experience.js" defer></script>
 </body>
 </html>
