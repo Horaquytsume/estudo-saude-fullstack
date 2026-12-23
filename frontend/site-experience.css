@@ -1,0 +1,68 @@
+/* JWB Learning Body — linguagem visual compartilhada dos módulos */
+:root{--jwb-bg:#081625;--jwb-panel:#102338;--jwb-panel2:#173247;--jwb-line:#2b5065;--jwb-text:#eef7fb;--jwb-muted:#adc2cf;--jwb-mint:#5bd6c9}
+body.jwb-experience{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(30,106,119,.24),transparent 55%),linear-gradient(150deg,#081625,#0b1c2d 70%,#07121e);color:var(--jwb-text);color-scheme:dark}
+body.jwb-experience a{color:#79e0d6}
+body.jwb-experience :is(button,input,select,textarea){font:inherit}
+body.jwb-experience :is(button,input,select,textarea){border-radius:11px}
+body.jwb-experience button{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+body.jwb-experience button:focus-visible,body.jwb-experience a:focus-visible,body.jwb-experience input:focus-visible{outline:2px solid var(--jwb-mint);outline-offset:3px}
+body.jwb-experience .wrap{width:min(100% - 32px,1260px);max-width:1260px;margin:0 auto}
+body.jwb-experience :is(.top,.app-header,.header,.page-header){padding:14px 0 18px;border-bottom:1px solid rgba(91,214,201,.18);margin-bottom:18px}
+body.jwb-experience :is(.top h1,.app-header h1,.header h1,.page-header h1){color:#f2fbff;letter-spacing:-.025em}
+body.jwb-experience :is(.panel,.card,.controlbox,.side,.drawer,.info-panel){border-color:var(--jwb-line);border-radius:17px;background:linear-gradient(155deg,rgba(19,47,68,.97),rgba(12,31,48,.98));box-shadow:0 14px 34px rgba(0,0,0,.16)}
+body.jwb-experience :is(.back,.tab,.control,.system-btn,.btn){border:1px solid var(--jwb-line);border-radius:12px;background:#102a40;color:var(--jwb-text)}
+body.jwb-experience :is(.tab[aria-selected=true],.control.primary,.system-btn[aria-pressed=true],.btn.primary){border-color:#178b8b;background:#0c777c;color:#fff}
+body.jwb-experience :is(.tab:hover,.control:hover,.system-btn:hover,.btn:hover){border-color:var(--jwb-mint)}
+body.jwb-experience :is(input,select,textarea){max-width:100%;border:1px solid #315369;background:#0b1a29;color:var(--jwb-text);padding:10px 12px}
+body.jwb-experience :is(.muted,.detail,.citation,.footer,.intro,.notice){color:var(--jwb-muted)}
+body.jwb-experience :is(canvas,.stage,canvas#cv){border:1px solid rgba(91,214,201,.2);border-radius:15px}
+body.jwb-experience :is(.badge,.tag,.eyebrow){letter-spacing:.08em}
+body.jwb-experience .status,.jwb-experience .live{color:#8ce6d8}
+body.jwb-experience .notice{border-left:3px solid #e4bd67;border-radius:10px;padding:12px 14px;background:rgba(112,82,29,.2)}
+body.jwb-experience details{border:1px solid rgba(91,214,201,.2);border-radius:12px;padding:10px 13px;background:rgba(8,25,39,.55)}
+body.jwb-experience summary{cursor:pointer;color:#dff5f4;font-weight:700}
+body.jwb-experience .drawer{backdrop-filter:blur(16px)}
+body.jwb-organs .atlas-info,body.jwb-organs .details,body.jwb-skeleton .details{border:1px solid rgba(91,214,201,.22);border-radius:13px;background:rgba(8,27,42,.72);padding:12px;color:var(--jwb-muted)}
+body.jwb-organs .atlas-info summary{color:#e1f8f5}
+body.jwb-skeleton :is(.bone-list,.structure-list,.legend){border-color:var(--jwb-line)}
+body.jwb-cardio .wrap{padding-bottom:40px}
+body.jwb-cardio .top{display:flex;align-items:center;gap:16px}
+body.jwb-cardio .top h1{font-size:clamp(1.5rem,3vw,2.25rem)}
+body.jwb-cardio .panel{padding:clamp(14px,2vw,22px)}
+body.jwb-brain{background:radial-gradient(ellipse at 50% -20%,rgba(32,106,119,.25),transparent 58%),#081625}
+body.jwb-brain header{margin:0 auto 18px;padding:22px 18px;border-bottom:1px solid rgba(91,214,201,.2);background:linear-gradient(120deg,rgba(12,31,48,.98),rgba(13,48,61,.94));}
+body.jwb-brain header h1{color:#f2fbff}
+body.jwb-brain header p{color:#c5d6df}
+@media(max-width:760px){body.jwb-experience .wrap{width:calc(100% - 24px)}body.jwb-experience :is(.layout,.grid,.content){grid-template-columns:1fr!important}body.jwb-experience .stage{min-height:320px}}
+@media(prefers-reduced-motion:reduce){body.jwb-experience *,body.jwb-experience *::before,body.jwb-experience *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Atlas ósseo: hierarquia mais limpa, mantendo todas as ferramentas existentes. */
+body.jwb-skeleton .app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border:1px solid var(--jwb-line);border-radius:17px;background:rgba(13,32,49,.94);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+body.jwb-skeleton .header-titles h1{color:#f2fbff;letter-spacing:-.025em}
+body.jwb-skeleton .header-titles :is(p,small){color:var(--jwb-muted)}
+body.jwb-skeleton .viewer-pane{border:1px solid rgba(91,214,201,.2);border-radius:18px;background:radial-gradient(ellipse at 50% 25%,rgba(31,79,91,.2),transparent 65%),linear-gradient(145deg,#0c1c2b,#081522);overflow:hidden}
+body.jwb-skeleton .tool-rail{border:1px solid var(--jwb-line);border-radius:15px;background:rgba(14,34,51,.9);padding:7px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+body.jwb-skeleton .rail-button{border:1px solid transparent;border-radius:11px;background:transparent;color:#b9cbd7}
+body.jwb-skeleton .rail-button:hover,body.jwb-skeleton .rail-button.active{border-color:#2b777b;background:#12434c;color:#f4ffff}
+body.jwb-skeleton .detail-card,body.jwb-skeleton .focus-card{border:1px solid var(--jwb-line);border-radius:15px;background:linear-gradient(150deg,rgba(19,47,68,.97),rgba(10,28,44,.98));box-shadow:0 10px 26px rgba(0,0,0,.14)}
+body.jwb-skeleton .detail-card :is(h2,h3),body.jwb-skeleton .focus-card :is(h2,h3){color:#effaff}
+body.jwb-skeleton .detail-text,body.jwb-skeleton .latin{color:var(--jwb-muted)}
+body.jwb-skeleton .list-controls{border:1px solid var(--jwb-line);border-radius:13px;background:#0e2437;padding:10px}
+body.jwb-skeleton .bone-list{display:grid;gap:6px}
+body.jwb-skeleton .bone-list button{min-height:40px;border:1px solid transparent;border-radius:10px;background:#10283b;color:#dcebf2;text-align:left}
+body.jwb-skeleton .bone-list button:hover,body.jwb-skeleton .bone-list button.active{border-color:var(--jwb-mint);background:#16434d;color:#fff}
+body.jwb-skeleton .viewer-dock{border:1px solid var(--jwb-line);border-radius:15px;background:rgba(9,25,40,.94);box-shadow:0 10px 28px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+body.jwb-skeleton .mode-badge{border:1px solid rgba(91,214,201,.28);border-radius:999px;background:rgba(12,58,65,.6);color:#a8f0e8}
+body.jwb-skeleton .disclaimer{max-width:90ch;color:var(--jwb-muted);font-size:.8rem;line-height:1.55}
+body.jwb-organs .atlas-app{background:radial-gradient(ellipse at 50% 45%,rgba(23,75,88,.18),transparent 58%),#071321}
+body.jwb-organs .atlas-app header{border-bottom:1px solid rgba(91,214,201,.2)}
+body.jwb-organs .selected-pill{border:1px solid rgba(91,214,201,.3);border-radius:13px;background:rgba(9,28,43,.9);color:#eaf8fb}
+body.jwb-organs .side-tools button,body.jwb-organs .dock-row button{border:1px solid #315269;border-radius:11px;background:#102a40;color:#e9f6fa}
+body.jwb-organs .side-tools button:hover,body.jwb-organs .dock-row button:hover{border-color:var(--jwb-mint);background:#16434d}
+body.jwb-organs .drawer{border:1px solid rgba(91,149,169,.38);border-radius:18px;background:rgba(9,24,38,.97);backdrop-filter:blur(18px)}
+@media(max-width:760px){
+ body.jwb-skeleton .app-header{align-items:flex-start;flex-wrap:wrap;padding:10px}
+ body.jwb-skeleton .header-actions{width:100%;display:flex;flex-wrap:wrap;gap:7px}
+ body.jwb-skeleton .viewer-pane{min-height:330px}
+ body.jwb-skeleton .viewer-dock{max-width:calc(100vw - 24px);overflow-x:auto}
+}

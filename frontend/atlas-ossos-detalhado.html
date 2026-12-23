@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090b">
-  <title>Malha óssea detalhada — Teste Rafa Protótipo</title>
+  <meta name="theme-color" content="#0b1422">
+  <title>Malha óssea detalhada | JWB Learning Body</title>
   <style>
     :root{color-scheme:dark;--bg:#08090b;--panel:#15171a;--line:#3a3e45;--text:#f4f5f7;--muted:#b4b8bf;--accent:#d9dde3;--warn:#fde68a}
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{min-height:100dvh;display:flex;flex-direction:column}a{color:#d9dde3}button{font:inherit;touch-action:manipulation;border:1px solid var(--line);border-radius:12px;background:#202328;color:var(--text);padding:11px 15px;min-height:44px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffffff;outline-offset:2px}button:hover{border-color:var(--accent)}
@@ -18,8 +18,9 @@
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
   </script>
 <link rel="stylesheet" href="./guide.css">
+<link rel="stylesheet" href="./site-experience.css">
 </head>
-<body>
+<body class="jwb-experience jwb-skeleton-detail">
   <header>
     <a href="./atlas-ossos.html" aria-label="Voltar ao atlas ósseo esquemático">← Atlas ósseo</a>
     <div><h1>Malha óssea detalhada</h1><div class="sub">Visualização opcional • arquivo de 9,2 MiB carregado somente sob demanda</div></div>
@@ -93,9 +94,9 @@
         controls.dampingFactor = 0.08;
         controls.minDistance = 1.6;
         controls.maxDistance = 9;
-        scene.add(new THREE.HemisphereLight(0xf0f6ff, 0x273448, 1.25));
-        const key = new THREE.DirectionalLight(0xffffff, 1.6);
-        key.position.set(3, 5, 5);
+        scene.add(new THREE.HemisphereLight(0xf4f8ff, 0x32495b, 1.35));
+        const key = new THREE.DirectionalLight(0xfff5eb, 2.15);
+        key.position.set(4, 6, 6);
         scene.add(key);
         const fill = new THREE.DirectionalLight(0x7dd3fc, 0.55);
         fill.position.set(-4, 1, -4);
