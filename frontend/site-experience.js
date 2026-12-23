@@ -12,7 +12,7 @@
   var key='jwb-learning-body-recent-v2';
   function norm(s){return String(s||'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function read(){try{var x=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(x)?x.slice(0,5):[]}catch(_){return[]}}
-  function save(item){try{var x=read().filter(function(v){return v.href!==item.href});x.unshift(item);localStorage.setItem(key,JSON.stringify(x.slice(0,5)))}catch(_){}}
+  function save(item){if(!item||typeof item.href!=='string'||!item.href)return;try{var x=read().filter(function(v){return v.href!==item.href});x.unshift(item);localStorage.setItem(key,JSON.stringify(x.slice(0,5)))}catch(_){}}
   function renderRecent(){
     if(!recent||!recentGrid)return;
     var list=read();recent.hidden=!list.length;recentGrid.textContent='';
