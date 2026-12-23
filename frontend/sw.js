@@ -1,5 +1,5 @@
 /* App shell and static assets only. API responses are deliberately never cached. */
-const CACHE_NAME = 'estudo-saude-pwa-v16';
+const CACHE_NAME = 'estudo-saude-pwa-v19';
 const APP_BASE = new URL('./', self.registration.scope);
 const CORE_FILES = [
   './',
@@ -11,6 +11,10 @@ const CORE_FILES = [
   './atlas-animado-3d.html',
   './manifest.webmanifest',
   './guide.css',
+  './professional.css',
+  './site-experience.css',
+  './site-experience.js',
+  './anatomy-3d-quality.js',
   './guide.js',
   './speech.js',
   './study-background.svg',
@@ -19,7 +23,7 @@ const CORE_FILES = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
 ];
-const CDN_HOSTS = new Set(['cdnjs.cloudflare.com', 'unpkg.com']);
+const CDN_HOSTS = new Set(['cdnjs.cloudflare.com', 'unpkg.com', 'cdn.jsdelivr.net']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
